@@ -6,8 +6,8 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.8.0';
-  const APP_BUILD_ID = '20261230-v480';
+  const APP_VERSION = '4.8.1';
+  const APP_BUILD_ID = '20261230-v481';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -957,15 +957,17 @@
       return careSteps;
     }
 
-    // ② ⏱️ 通常フル(40分) / 🔥 燃焼時短(約20分) / ⚡ 時短ショート(約20分)
+    // ② ⏱️ 通常フル(40分) / 🔥 燃焼時短＋瞑想(約25分) / ⚡ 時短ショート(約20分)
     const isShort = durMode === 'short';
     const isBurn = durMode === 'burn';
     const isTwoSetStrength = isShort || isBurn;
     const hasMachineBlocks = plan.blocks.some((b) => b.type === 'machine');
+    const hasDailyStretch = plan.blocks.some((b) => b.type === 'daily_stretch');
 
     const isBlockKept = (block) => {
       if (isBurn) {
-        if (block.type === 'daily_stretch' || block.type === 'daily_meditation') return false;
+        if (block.type === 'daily_stretch') return false;
+        if (block.type === 'daily_meditation') return true;
         if (block.type === 'video') {
           if (hasMachineBlocks) {
             return block.categoryType !== 'stretch_video';
@@ -991,7 +993,7 @@
       if (!isBlockKept(block)) return;
       if (isShort && !hasMachineBlocks && block.type === 'video') {
         shortNonMachineVideoCount += 1;
-        if (shortNonMachineVideoCount > 1 && plan.blocks.some((b) => b.type === 'daily_stretch')) {
+        if (shortNonMachineVideoCount > 1 && hasDailyStretch) {
           return;
         }
         if (shortNonMachineVideoCount > 2) return;
@@ -1001,7 +1003,7 @@
         if (!nextOriginal || !isBlockKept(nextOriginal)) return;
         if (isShort && !hasMachineBlocks && nextOriginal.type === 'video') {
           const videosSoFar = activeBlocks.filter((b) => b.type === 'video').length;
-          const maxVideos = plan.blocks.some((b) => b.type === 'daily_stretch') ? 1 : 2;
+          const maxVideos = hasDailyStretch ? 1 : 2;
           if (videosSoFar >= maxVideos) return;
         }
       }
@@ -1022,26 +1024,42 @@
 
     let lastFinishedMachine = null;
 
-    activeBlocks.forEach((block) => {
+    activeBlocks.forEach((block, actIdx) => {
       if (block.type === 'warmup' || block.type === 'setup' || block.type === 'transition') {
         const themePhase = block.type === 'warmup' ? 'PREP' : 'SETUP';
+        const nextActive = activeBlocks[actIdx + 1];
+        const isBurnPreMeditation =
+          isBurn &&
+          block.type === 'transition' &&
+          nextActive &&
+          nextActive.type === 'daily_meditation' &&
+          hasDailyStretch;
         const durSec = isTwoSetStrength
           ? Math.min(block.durationSeconds, block.type === 'transition' ? 25 : 30)
           : block.durationSeconds;
+        const stepTitle = isBurnPreMeditation
+          ? '燃焼パート完了！呼吸を整えて仕上げの5分間瞑想へ'
+          : block.title;
+        const stepNote = isBurnPreMeditation
+          ? 'しっかり汗をかいた後は、5分間の瞑想で高まった心拍と自律神経を穏やかに整えて締めくくります。'
+          : block.setupNote;
+        const stepSpeech = isBurnPreMeditation
+          ? '燃焼パート完走、お疲れ様でした！最後は5分間の瞑想で、高まった心拍と自律神経を穏やかに整えていきましょう。楽な姿勢になって、そっと目を閉じてくださいね。'
+          : block.speech || `${block.title}。${block.setupNote || ''}`;
         const stepObj = {
           kind: block.type,
           themePhase,
           phaseLabel: block.phase,
-          title: block.title,
+          title: stepTitle,
           image: block.image || './images/exercises/warmup_shoulder_roll.jpg',
           actionSteps: block.actionSteps || [],
-          subtitle: block.setupNote,
-          setupNote: block.setupNote,
+          subtitle: stepNote,
+          setupNote: stepNote,
           durationSeconds: durSec,
           pulley: block.pulley || 'マット / 準備',
           attachment: block.attachment || '準備・移動',
           cues: block.cues || [],
-          speechText: block.speech || `${block.title}。${block.setupNote || ''}`
+          speechText: stepSpeech
         };
         if (lastFinishedMachine) {
           stepObj.prevExerciseId = lastFinishedMachine.id;
@@ -2572,8 +2590,8 @@
       } else if (state.durationMode === 'burn') {
         const hasWeight = [1, 2, 4, 5].includes(state.selectedDay);
         el.heroStartBtn.textContent = hasWeight
-          ? '▶ 朝一スタート（🔥燃焼時短20分：2Set＋燃焼YouTube）'
-          : '▶ 朝一スタート（🔥燃焼時短：下半身＆有酸素集中）';
+          ? '▶ 朝一スタート（🔥燃焼25分：2Set＋燃焼YouTube＋5分瞑想）'
+          : '▶ 朝一スタート（🔥燃焼25分：下半身＆有酸素＋5分瞑想）';
       } else if (state.durationMode === 'short') {
         el.heroStartBtn.textContent = '▶ 朝一スタート（⚡時短20分：2Set＋股割り＋5分瞑想）';
       } else if (state.durationMode === 'care') {
@@ -2703,7 +2721,7 @@
       el.mcActionBtn.classList.remove('hidden');
       el.mcActionBtn.textContent =
         state.durationMode === 'burn'
-          ? '✓ 燃焼20m中 (通常へ)'
+          ? '✓ 燃焼25m中 (通常へ)'
           : state.durationMode === 'short'
           ? '✓ 時短20m中 (通常へ)'
           : '✓ ケア15m中 (通常へ)';
@@ -3068,7 +3086,7 @@
         : '🏠 自宅｜';
     const durSuffix =
       state.durationMode === 'burn'
-        ? ' [🔥燃焼20m]'
+        ? ' [🔥燃焼25m]'
         : state.durationMode === 'short'
         ? ' [⚡時短20m]'
         : state.durationMode === 'care'
@@ -3381,7 +3399,7 @@
     if (!['full', 'burn', 'short', 'care'].includes(mode) || state.durationMode === mode) return;
     const modeLabel =
       mode === 'burn'
-        ? '🔥 燃焼時短20分編成'
+        ? '🔥 燃焼25分編成（＋5分瞑想）'
         : mode === 'short'
         ? '⚡ 時短20分編成'
         : mode === 'care'
@@ -4281,7 +4299,7 @@
     pauseSession({ skipPersist: true });
     playCalmChime();
     if (state.durationMode === 'burn') {
-      speakShoko('燃焼時短セッション完走、お疲れ様でした！短時間で筋トレも有酸素もバッチリ燃やせましたね。今日の記録も残しておきましょう！');
+      speakShoko('燃焼時短と5分瞑想の完走、お疲れ様でした！短時間でしっかり燃やして心もスッキリ整いましたね。今日の記録も残しておきましょう！');
     } else {
       speakShoko('瞑想まで含めたフルセッション完走、本当にお疲れ様でした！体も心もスッキリ整いましたね。最後に今日の記録も残しておきましょう！');
     }
@@ -4702,7 +4720,7 @@
     const plan = getActivePlan(state.selectedDay);
     const durTag =
       state.durationMode === 'burn'
-        ? '（🔥燃焼時短20分）'
+        ? '（🔥燃焼25分・瞑想つき）'
         : state.durationMode === 'short'
         ? '（⚡時短20分）'
         : state.durationMode === 'care'

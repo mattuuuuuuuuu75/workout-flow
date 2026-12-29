@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>筋トレNOW スタジオ｜自宅IROTEC ＆ 出張ホテル対応</title>
   <link rel="icon" type="image/png" href="./images/shoko_avatar.png" />
-  <link rel="manifest" href="./manifest.json?v=4.8.0" />
-  <link rel="stylesheet" href="./styles.css?v=4.8.0" />
+  <link rel="manifest" href="./manifest.json?v=4.8.1" />
+  <link rel="stylesheet" href="./styles.css?v=4.8.1" />
 </head>
 <body data-phase="IDLE">
   <!-- 自動アップデート＆朝一リフレッシュ通知トースト -->
@@ -34,10 +34,10 @@
           <button type="button" class="loc-btn" data-loc="hotel" id="locHotelBtn">🏨 ホテル</button>
         </div>
 
-        <!-- ⏱️ 朝一ルーティン尺切り替えスイッチ（通常 / 燃焼時短20分 / 時短20分 / ケア15分） -->
+        <!-- ⏱️ 朝一ルーティン尺切り替えスイッチ（通常 / 燃焼時短＋瞑想25分 / 時短20分 / ケア15分） -->
         <div class="loc-toggle dur-toggle" id="durToggle" role="group" aria-label="セッション編成切り替え">
           <button type="button" class="loc-btn active" data-dur="full" id="durFullBtn" title="通常フル編成（約40〜45分／日曜は約23分）">⏱️ 通常</button>
-          <button type="button" class="loc-btn" data-dur="burn" id="durBurnBtn" title="燃焼時短編成（約20分・筋トレ2セット＋燃焼YouTube｜柔軟・瞑想は省略）">🔥 燃焼20m</button>
+          <button type="button" class="loc-btn" data-dur="burn" id="durBurnBtn" title="燃焼時短＋瞑想編成（約25分・筋トレ2セット＋燃焼YouTube＋5分瞑想｜ストレッチ省略）">🔥 燃焼25m</button>
           <button type="button" class="loc-btn" data-dur="short" id="durShortBtn" title="バランス時短編成（約20分・筋トレ2セット＋開脚＋瞑想｜HIIT省略）">⚡ 時短20m</button>
           <button type="button" class="loc-btn" data-dur="care" id="durCareBtn" title="疲労日の関節ケア＆瞑想編成（約15分・開脚＋5分瞑想）">🧘 ケア15m</button>
         </div>
@@ -452,7 +452,7 @@
       <div class="modal-body">
         <div class="health-summary-box">
           <div class="sync-summary-header">
-            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.8.0 (自動更新ON)</small></h4>
+            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.8.1 (自動更新ON)</small></h4>
             <span class="sync-pill-badge" id="syncModalBadge">未連携</span>
           </div>
           <p class="sync-feedback-msg" id="syncModalDetail">
@@ -479,8 +479,8 @@
     </div>
   </div>
 
-  <script src="./data.js?v=4.8.0"></script>
-  <script src="./audio_manifest.js?v=4.8.0"></script>
-  <script src="./app.js?v=4.8.0"></script>
+  <script src="./data.js?v=4.8.1"></script>
+  <script src="./audio_manifest.js?v=4.8.1"></script>
+  <script src="./app.js?v=4.8.1"></script>
 </body>
 </html>
