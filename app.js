@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.7.1 — iPad全画面モード安定化（上部白帯解消・100dvh脱却・Safe Area＆YouTube切替ずれ防止）
+// 筋トレNOW スタジオ v4.8.0 — 週間燃焼強化・膝保護下半身トレ・土日継続最適化・🔥燃焼時短モード新設
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.7.1';
-  const APP_BUILD_ID = '20261230-v471';
+  const APP_VERSION = '4.8.0';
+  const APP_BUILD_ID = '20261230-v480';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -262,6 +262,7 @@
     locHomeBtn: document.getElementById('locHomeBtn'),
     locHotelBtn: document.getElementById('locHotelBtn'),
     durFullBtn: document.getElementById('durFullBtn'),
+    durBurnBtn: document.getElementById('durBurnBtn'),
     durShortBtn: document.getElementById('durShortBtn'),
     durCareBtn: document.getElementById('durCareBtn'),
     daySwitcher: document.getElementById('daySwitcher'),
@@ -445,10 +446,10 @@
   function resolveInitialDurationMode() {
     const params = new URLSearchParams(window.location.search);
     const qMode = params.get('mode') || params.get('dur');
-    if (qMode === 'full' || qMode === 'short' || qMode === 'care') return qMode;
+    if (qMode === 'full' || qMode === 'burn' || qMode === 'short' || qMode === 'care') return qMode;
     const savedDate = localStorage.getItem(STORAGE_KEYS.durationModeDate);
     const savedMode = localStorage.getItem(STORAGE_KEYS.durationMode);
-    if (savedDate === getTodayJst() && (savedMode === 'short' || savedMode === 'care')) {
+    if (savedDate === getTodayJst() && (savedMode === 'burn' || savedMode === 'short' || savedMode === 'care')) {
       return savedMode;
     }
     return 'full';
@@ -956,9 +957,56 @@
       return careSteps;
     }
 
-    // ② ⏱️ 通常フル(40分) または ⚡ 時短ショート(20分)
+    // ② ⏱️ 通常フル(40分) / 🔥 燃焼時短(約20分) / ⚡ 時短ショート(約20分)
     const isShort = durMode === 'short';
+    const isBurn = durMode === 'burn';
+    const isTwoSetStrength = isShort || isBurn;
     const hasMachineBlocks = plan.blocks.some((b) => b.type === 'machine');
+
+    const isBlockKept = (block) => {
+      if (isBurn) {
+        if (block.type === 'daily_stretch' || block.type === 'daily_meditation') return false;
+        if (block.type === 'video') {
+          if (hasMachineBlocks) {
+            return block.categoryType !== 'stretch_video';
+          }
+          return (
+            block.categoryType === 'strength_video' ||
+            block.categoryType === 'cardio_video' ||
+            Boolean(block.includeInBurnMode)
+          );
+        }
+        return true;
+      }
+      if (isShort) {
+        if (hasMachineBlocks && block.type === 'video') return false;
+        return true;
+      }
+      return true;
+    };
+
+    const activeBlocks = [];
+    let shortNonMachineVideoCount = 0;
+    plan.blocks.forEach((block, idx) => {
+      if (!isBlockKept(block)) return;
+      if (isShort && !hasMachineBlocks && block.type === 'video') {
+        shortNonMachineVideoCount += 1;
+        if (shortNonMachineVideoCount > 1 && plan.blocks.some((b) => b.type === 'daily_stretch')) {
+          return;
+        }
+        if (shortNonMachineVideoCount > 2) return;
+      }
+      if (block.type === 'transition') {
+        const nextOriginal = plan.blocks[idx + 1];
+        if (!nextOriginal || !isBlockKept(nextOriginal)) return;
+        if (isShort && !hasMachineBlocks && nextOriginal.type === 'video') {
+          const videosSoFar = activeBlocks.filter((b) => b.type === 'video').length;
+          const maxVideos = plan.blocks.some((b) => b.type === 'daily_stretch') ? 1 : 2;
+          if (videosSoFar >= maxVideos) return;
+        }
+      }
+      activeBlocks.push(block);
+    });
 
     const steps = [];
     const restVoices = [
@@ -973,28 +1021,13 @@
     };
 
     let lastFinishedMachine = null;
-    let shortNonMachineVideoCount = 0;
 
-    plan.blocks.forEach((block, blockIdx) => {
-      if (isShort) {
-        if (hasMachineBlocks) {
-          if (block.type === 'video') return;
-          const nextBlock = plan.blocks[blockIdx + 1];
-          if (block.type === 'transition' && nextBlock && nextBlock.type === 'video') return;
-        } else {
-          if (block.type === 'video') {
-            shortNonMachineVideoCount += 1;
-            if (shortNonMachineVideoCount > 1 && plan.blocks.some((b) => b.type === 'daily_stretch')) {
-              return;
-            }
-            if (shortNonMachineVideoCount > 2) return;
-          }
-        }
-      }
-
+    activeBlocks.forEach((block) => {
       if (block.type === 'warmup' || block.type === 'setup' || block.type === 'transition') {
         const themePhase = block.type === 'warmup' ? 'PREP' : 'SETUP';
-        const durSec = isShort ? Math.min(block.durationSeconds, block.type === 'transition' ? 22 : 30) : block.durationSeconds;
+        const durSec = isTwoSetStrength
+          ? Math.min(block.durationSeconds, block.type === 'transition' ? 25 : 30)
+          : block.durationSeconds;
         const stepObj = {
           kind: block.type,
           themePhase,
@@ -1021,15 +1054,16 @@
         steps.push(stepObj);
       } else if (block.type === 'machine') {
         const switchHalfway = block.title.includes('前半右・後半左');
-        const totalSets = isShort ? Math.min(2, block.sets) : block.sets;
+        const totalSets = isTwoSetStrength ? Math.min(2, block.sets) : block.sets;
         const workSec = isShort ? Math.min(40, block.workSeconds) : block.workSeconds;
-        const restSec = isShort ? Math.min(35, block.restSeconds) : block.restSeconds;
+        const restSec = isShort ? Math.min(35, block.restSeconds) : isBurn ? Math.min(40, block.restSeconds) : block.restSeconds;
+        const modePhaseSuffix = isBurn ? ' (🔥燃焼2Set)' : isShort ? ' (時短2Set)' : '';
 
         for (let s = 1; s <= totalSets; s++) {
           steps.push({
             kind: 'work',
             themePhase: 'WORK',
-            phaseLabel: isShort ? `${block.phase} (時短2Set)` : block.phase,
+            phaseLabel: `${block.phase}${modePhaseSuffix}`,
             exerciseId: block.id,
             hidePlates: Boolean(block.hidePlates),
             switchHalfway,
@@ -1079,20 +1113,28 @@
         lastFinishedMachine = { ...block, totalSets };
       } else if (block.type === 'video') {
         lastFinishedMachine = null;
+        const isStrengthVideo = block.categoryType === 'strength_video';
         const isRelaxOrStretch =
-          block.phase.includes('YOGA') ||
-          block.phase.includes('STRETCH') ||
-          block.phase.includes('MOBILITY') ||
-          block.phase.includes('RELEASE') ||
-          block.phase.includes('RESET') ||
-          block.phase.includes('SPLIT') ||
-          block.phase.includes('HIP');
+          block.categoryType === 'stretch_video' ||
+          (!block.categoryType &&
+            (block.phase.includes('YOGA') ||
+              block.phase.includes('STRETCH') ||
+              block.phase.includes('MOBILITY') ||
+              block.phase.includes('RELEASE') ||
+              block.phase.includes('RESET') ||
+              block.phase.includes('SPLIT')));
         const vt = resolveVideoTiming(block, { allowShortCut: isShort });
+        const videoThemePhase = isStrengthVideo ? 'WORK' : isRelaxOrStretch ? 'STRETCH' : 'HIIT';
+        const videoSafetyTip = isStrengthVideo
+          ? '🍑 膝保護・寝たまま下半身強化：スクワットなし！腰が反らないようお腹に軽く力を入れてお尻と内ももに効かせます'
+          : isRelaxOrStretch
+          ? '🧘 呼吸を止めず、膝に違和感がある角度は無理せず緩めてキープ'
+          : '🛡️ 膝保護：しゃがむ動き（屈伸・ダッキング）やジャンプが出たら、膝を曲げず上半身パンチやツイストに置換OK';
         steps.push({
           kind: 'video',
           isDailyStretch: false,
           isDailyMeditation: false,
-          themePhase: isRelaxOrStretch ? 'STRETCH' : 'HIIT',
+          themePhase: videoThemePhase,
           phaseLabel: block.phase,
           badge: block.badge || block.phase,
           title: block.title,
@@ -1102,9 +1144,7 @@
           startSeconds: vt.startSeconds,
           endSeconds: vt.endSeconds,
           durationSeconds: vt.durationSeconds,
-          safetyTip: isRelaxOrStretch
-            ? '🧘 呼吸を止めず、膝に違和感がある角度は無理せず緩めてキープ'
-            : '🛡️ 膝保護：スクワット・ジャンプが出たら上半身パンチやツイストに置換OK',
+          safetyTip: videoSafetyTip,
           speechText: block.speech || `${block.title}、スタートです！`
         });
       } else if (block.type === 'daily_stretch' && stretchObj) {
@@ -2516,6 +2556,7 @@
   function renderDurationToggle() {
     if (!el.durFullBtn) return;
     el.durFullBtn.classList.toggle('active', state.durationMode === 'full');
+    if (el.durBurnBtn) el.durBurnBtn.classList.toggle('active', state.durationMode === 'burn');
     el.durShortBtn.classList.toggle('active', state.durationMode === 'short');
     el.durCareBtn.classList.toggle('active', state.durationMode === 'care');
 
@@ -2528,12 +2569,17 @@
         const curStep = state.steps[state.currentIndex];
         const shortName = cleanExerciseShortTitle(curStep?.title || '').slice(0, 14);
         el.heroStartBtn.textContent = `▶ 続きから再開（STEP ${state.currentIndex + 1}/${state.steps.length}：${shortName}）`;
+      } else if (state.durationMode === 'burn') {
+        const hasWeight = [1, 2, 4, 5].includes(state.selectedDay);
+        el.heroStartBtn.textContent = hasWeight
+          ? '▶ 朝一スタート（🔥燃焼時短20分：2Set＋燃焼YouTube）'
+          : '▶ 朝一スタート（🔥燃焼時短：下半身＆有酸素集中）';
       } else if (state.durationMode === 'short') {
         el.heroStartBtn.textContent = '▶ 朝一スタート（⚡時短20分：2Set＋股割り＋5分瞑想）';
       } else if (state.durationMode === 'care') {
         el.heroStartBtn.textContent = '▶ 朝一スタート（🧘ケア15分：股割り＋5分瞑想）';
       } else {
-        el.heroStartBtn.textContent = '▶ 朝一セッション開始（筋トレ・股割り・5分瞑想）';
+        el.heroStartBtn.textContent = '▶ 朝一セッション開始（筋トレ・燃焼・股割り・瞑想）';
       }
     }
   }
@@ -2656,7 +2702,11 @@
     } else if (state.durationMode !== 'full') {
       el.mcActionBtn.classList.remove('hidden');
       el.mcActionBtn.textContent =
-        state.durationMode === 'short' ? '✓ 時短20m中 (通常へ)' : '✓ ケア15m中 (通常へ)';
+        state.durationMode === 'burn'
+          ? '✓ 燃焼20m中 (通常へ)'
+          : state.durationMode === 'short'
+          ? '✓ 時短20m中 (通常へ)'
+          : '✓ ケア15m中 (通常へ)';
       el.mcActionBtn.dataset.targetMode = 'full';
     } else {
       el.mcActionBtn.classList.add('hidden');
@@ -2672,7 +2722,8 @@
       const btn = document.createElement('button');
       btn.className = 'day-pill' + (dKey === state.selectedDay ? ' active' : '');
       const cleanShort = p.shortTheme.replace('(ホテル)', '').replace(' 集中', '');
-      btn.textContent = `${p.dayLabel.replace('曜', '')}:${cleanShort.slice(0, 4)}`;
+      const pillShort = cleanShort.slice(0, 4).replace(/[・＆+＋]$/, '');
+      btn.textContent = `${p.dayLabel.replace('曜', '')}:${pillShort}`;
       btn.title = `${p.dayLabel}｜${p.title}`;
       btn.addEventListener('click', () => {
         if (state.selectedDay === dKey) return;
@@ -3016,7 +3067,13 @@
         ? '🏨 ホテル｜'
         : '🏠 自宅｜';
     const durSuffix =
-      state.durationMode === 'short' ? ' [⚡時短20m]' : state.durationMode === 'care' ? ' [🧘ケア15m]' : '';
+      state.durationMode === 'burn'
+        ? ' [🔥燃焼20m]'
+        : state.durationMode === 'short'
+        ? ' [⚡時短20m]'
+        : state.durationMode === 'care'
+        ? ' [🧘ケア15m]'
+        : '';
     el.dayTag.textContent = `${locBadge}${plan.dayLabel}・${plan.shortTheme}${durSuffix}`;
     el.workoutMainTitle.textContent = step.title;
     el.idleHeroBanner.classList.toggle('hidden', state.hasStartedOnce);
@@ -3128,7 +3185,7 @@
           : `\\ セット ${step.setIndex}/${step.totalSets}・残り時間 /`;
     } else {
       const microMap = {
-        WORK: '\\ 本番セット・残り時間 /',
+        WORK: isVideoStep ? '\\ 動画と一緒に下半身強化中！ /' : '\\ 本番セット・残り時間 /',
         REST: '\\ インターバル休憩 /',
         SETUP: '\\ フォーム＆器具セット /',
         PREP: '\\ ウォームアップ準備 /',
@@ -3321,8 +3378,15 @@
   }
 
   function setDurationMode(mode, { skipConfirm = false } = {}) {
-    if (!['full', 'short', 'care'].includes(mode) || state.durationMode === mode) return;
-    const modeLabel = mode === 'short' ? '⚡ 時短20分編成' : mode === 'care' ? '🧘 ケア15分編成' : '⏱️ 通常編成';
+    if (!['full', 'burn', 'short', 'care'].includes(mode) || state.durationMode === mode) return;
+    const modeLabel =
+      mode === 'burn'
+        ? '🔥 燃焼時短20分編成'
+        : mode === 'short'
+        ? '⚡ 時短20分編成'
+        : mode === 'care'
+        ? '🧘 ケア15分編成'
+        : '⏱️ 通常編成';
     if (!skipConfirm && !confirmMidSessionReset(modeLabel)) return;
     pauseSession({ skipPersist: true });
     clearActiveSessionProgress();
@@ -3384,7 +3448,7 @@
     if (saved.locationMode === 'home' || saved.locationMode === 'hotel') {
       state.locationMode = saved.locationMode;
     }
-    if (['full', 'short', 'care'].includes(saved.durationMode)) {
+    if (['full', 'burn', 'short', 'care'].includes(saved.durationMode)) {
       state.durationMode = saved.durationMode;
     }
     if (typeof saved.dayKey === 'number' && DATA.homePlans[saved.dayKey]) {
@@ -4125,6 +4189,9 @@
     const metrics = computeCurrentSessionMetrics();
     const existing = state.logs.find((l) => l.date === todayIso);
 
+    const hasMeditationInSession = metrics.meditationMin > 0;
+    const medDone = Boolean(hasMeditationInSession || existing?.meditationDone);
+
     upsertLocalLog(todayIso, {
       dayKey: state.selectedDay,
       locationMode: state.locationMode,
@@ -4134,7 +4201,7 @@
       cardioMin: metrics.cardioMin,
       flexMin: metrics.flexMin,
       meditationMin: metrics.meditationMin,
-      meditationDone: true,
+      meditationDone: medDone,
       weightsSummary: metrics.weightsSummary,
       weightsMap: metrics.weightsMap,
       splitLevel: existing?.splitLevel || null,
@@ -4155,12 +4222,12 @@
       cardioMin: metrics.cardioMin,
       flexMin: metrics.flexMin,
       meditationMin: metrics.meditationMin,
-      meditationDone: true,
+      meditationDone: medDone,
       splitLevel: existing?.splitLevel || undefined,
       splitMemo: existing?.splitMemo || undefined,
       weightsMap: metrics.weightsMap,
       weightsSummary: metrics.weightsSummary,
-      meditationTitle: metrics.meditationTitle
+      meditationTitle: hasMeditationInSession ? metrics.meditationTitle : ''
     });
 
     if (res) {
@@ -4213,7 +4280,11 @@
     clearActiveSessionProgress();
     pauseSession({ skipPersist: true });
     playCalmChime();
-    speakShoko('瞑想まで含めたフルセッション完走、本当にお疲れ様でした！体も心もスッキリ整いましたね。最後に今日の記録も残しておきましょう！');
+    if (state.durationMode === 'burn') {
+      speakShoko('燃焼時短セッション完走、お疲れ様でした！短時間で筋トレも有酸素もバッチリ燃やせましたね。今日の記録も残しておきましょう！');
+    } else {
+      speakShoko('瞑想まで含めたフルセッション完走、本当にお疲れ様でした！体も心もスッキリ整いましたね。最後に今日の記録も残しておきましょう！');
+    }
 
     openLogModal(true);
     syncFullSessionToCloud({ fromManualBtn: false });
@@ -4630,7 +4701,13 @@
   function openTimelineModal() {
     const plan = getActivePlan(state.selectedDay);
     const durTag =
-      state.durationMode === 'short' ? '（⚡時短20分）' : state.durationMode === 'care' ? '（🧘ケア15分）' : '';
+      state.durationMode === 'burn'
+        ? '（🔥燃焼時短20分）'
+        : state.durationMode === 'short'
+        ? '（⚡時短20分）'
+        : state.durationMode === 'care'
+        ? '（🧘ケア15分）'
+        : '';
     el.timelineModalTitle.textContent = `${plan.dayLabel}｜${plan.title}${durTag}`;
     el.timelineList.innerHTML = '';
 
@@ -4766,7 +4843,8 @@
 
     machineBlocks.forEach((b) => {
       const isWeightEx = state.locationMode === 'home' && !b.hidePlates;
-      const numSets = state.durationMode === 'short' ? Math.min(2, b.sets || 3) : b.sets || 3;
+      const numSets =
+        state.durationMode === 'short' || state.durationMode === 'burn' ? Math.min(2, b.sets || 3) : b.sets || 3;
       const defReps = isWeightEx ? 10 : 12;
       const maxP = isWeightEx ? computeMaxPlatesForExercise(b.id, b.defaultPlates) : null;
       const maxDet = isWeightEx ? formatPlateDetail(maxP) : null;
@@ -4998,7 +5076,14 @@
       ? recent
           .map((l) => {
             const locIcon = l.locationMode === 'hotel' ? '🏨' : '🏠';
-            const durIcon = l.durationMode === 'short' ? '⚡時短 ' : l.durationMode === 'care' ? '🧘ケア ' : '';
+            const durIcon =
+              l.durationMode === 'burn'
+                ? '🔥燃焼時短 '
+                : l.durationMode === 'short'
+                ? '⚡時短 '
+                : l.durationMode === 'care'
+                ? '🧘ケア '
+                : '';
             const medTag = l.meditationDone ? ' ・ 🧘瞑想済' : '';
             const wTag = l.weightsSummary ? ` ・ 🏋️${l.weightsSummary}` : '';
             const splitTag = l.splitLevel ? ` ・ <strong>${levelLabels[l.splitLevel]}</strong>` : '';
@@ -5019,6 +5104,7 @@
     el.locHotelBtn.addEventListener('click', () => setLocationMode('hotel'));
 
     if (el.durFullBtn) el.durFullBtn.addEventListener('click', () => setDurationMode('full'));
+    if (el.durBurnBtn) el.durBurnBtn.addEventListener('click', () => setDurationMode('burn'));
     if (el.durShortBtn) el.durShortBtn.addEventListener('click', () => setDurationMode('short'));
     if (el.durCareBtn) el.durCareBtn.addEventListener('click', () => setDurationMode('care'));
 

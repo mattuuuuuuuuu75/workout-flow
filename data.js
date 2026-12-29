@@ -1,5 +1,5 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.4 - 自宅IROTEC ＆ 出張ホテル対応 × 全17本YouTube動画フレーム単位秒数最適化
+// 筋トレNOW スタジオ v4.8.0 - 週間燃焼強化・膝保護下半身トレ・土日継続最適化・燃焼時短モード対応
 // ============================================================================
 
 window.WORKOUT_DATA = {
@@ -119,132 +119,102 @@ window.WORKOUT_DATA = {
     "0": {
       "dayKey": 0,
       "dayLabel": "日曜",
-      "shortTheme": "膝股ケア・自律神経",
-      "title": "SUNDAY RESET｜股関節・お尻ケア ＆ 自律神経リセットヨガ",
-      "subtitle": "膝の負担を抜く股関節・お尻ほぐしと、寝たまま自律神経ヨガで翌週へ100%充電する40分",
+      "shortTheme": "軽燃焼・自律神経",
+      "title": "SUNDAY LIGHT & RESET｜6分爽快ボクシング ＆ 寝たまま自律神経ヨガ",
+      "subtitle": "日曜は23分で無理なく継続！軽めの6分ボクシングで血流を巡らせ、寝たまま10分ヨガと瞑想で翌週へ充電",
       "defaultStretchId": "split_road_2",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
           "type": "warmup",
           "phase": "PREP",
-          "title": "サンデーリセット｜関節ケア＆休息準備",
-          "image": "./images/exercises/transition_split_prep.jpg",
+          "title": "サンデーライト準備｜肩と手首をほぐして軽快スタート",
+          "image": "./images/exercises/warmup_shoulder_roll.jpg",
           "durationSeconds": 30,
           "pulley": "器具なし（自宅・ホテル共通）",
-          "attachment": "マット・ベッド上でもOK",
+          "attachment": "マット・ベッド横の省スペース",
           "actionSteps": [
-            "① 楽な姿勢で座る",
-            "② 股関節とお尻をほぐして膝を守る",
-            "③ 最後は寝たまま自律神経ヨガ"
+            "① 肩と手首を軽くくるくる回す",
+            "② 前半6分だけ軽くパンチして血流ON",
+            "③ 後半は寝たままヨガ＆瞑想でリセット"
           ],
-          "setupNote": "日曜日は股関節とお尻を緩めて膝の負担を抜き、最後は寝たままヨガで心身をフル充電します。",
+          "setupNote": "日曜日は約23分のコンパクト編成！最初に6分だけ軽くボクシングで体を温めてから、寝たまま自律神経ヨガへ入ります。",
           "cues": [
-            "頑張らないことが今日のゴールです"
+            "ホテルではベッド端に座ったまま上半身パンチだけでもOKです"
           ],
-          "speech": "日曜日ですね。今日は股関節とお尻をほぐして膝の負担を抜いてから、最後は寝たままできるヨガで自律神経を整えていきましょうね。"
+          "speech": "日曜日ですね！今日は23分ほどで気持ちよく続けられるライト燃焼とリセットの日です。まずは6分間、軽いボクシングで血流を巡らせていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PART 1: HIP MOBILITY",
-          "badge": "Step 1（11分）：股関節じっくり解放",
-          "title": "オガトレ｜股関節が『超』硬い人向け！体が柔らかくなるストレッチ",
-          "channel": "オガトレ",
-          "videoId": "0jhnX8BPzes",
-          "startSeconds": 14,
-          "durationSeconds": 677,
-          "note": "股関節がスムーズに動くほど、膝関節への日常の負担が減っていきます。",
-          "speech": "まずは股関節をじっくり解放する11分間です。痛くない範囲で気持ちよく動かしていきましょう。",
-          "endSeconds": 691,
-          "shortEndSeconds": 373
+          "categoryType": "cardio_video",
+          "phase": "PHASE 1: LIGHT BOXING",
+          "badge": "Phase 1（6分）：軽快ボクシング燃焼",
+          "title": "【痩せる】鬼のボクシングで脂肪燃焼＆腕痩せ（日曜ライトペースOK）",
+          "channel": "のがちゃんねる",
+          "videoId": "_E2N3UIasYw",
+          "startSeconds": 12,
+          "durationSeconds": 374,
+          "note": "⚠️ ダッキング（しゃがむ動作）は膝を曲げず、上体を軽く揺らすかジャブ連打に置き換えて膝を守りましょう！7割の力感でOKです。",
+          "speech": "それでは6分間のボクシングパート、スタートです！日曜日は7割くらいの力感で、しゃがむ動きは膝を曲げずに上半身のパンチだけで気持ちよく動きましょう！",
+          "endSeconds": 386
         },
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "続いてお尻深層リリースへ",
-          "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 20,
-          "pulley": "マット上",
-          "attachment": "お尻ストレッチ",
-          "actionSteps": [
-            "① 力を抜いたまま待機",
-            "② お尻の外側・深層を8分間ほぐす"
-          ],
-          "setupNote": "そのままお尻の筋肉をほぐして下半身の血流を最大化します。",
-          "cues": [
-            "お尻が緩むと膝のお皿の引っ張りも軽くなります"
-          ],
-          "speech": "続いてはお尻のストレッチです。お尻の外側が緩むと膝もすごくラクになりますよ。そのまま続けましょう！"
-        },
-        {
-          "type": "video",
-          "phase": "PART 2: GLUTE RELEASE",
-          "badge": "Step 2（7分）：お尻ほぐし＆膝負担軽減",
-          "title": "GronG 前田｜お尻・股関節が硬い人向け深層ストレッチ",
-          "channel": "前田のまいにちセルフケア (GronG)",
-          "videoId": "KKLblqmPbKA",
-          "startSeconds": 5,
-          "durationSeconds": 433,
-          "note": "お尻の深層筋をほぐして開脚と膝ケアを同時に進めます。",
-          "speech": "7分間のお尻ストレッチ、スタートです！呼吸を止めずにじんわり伸ばしていきましょう。",
-          "endSeconds": 438,
-          "shortEndSeconds": 350
-        },
-        {
-          "type": "transition",
-          "phase": "TRANSITION",
-          "title": "ラスト15分：寝たまま自律神経リセットヨガ",
+          "title": "ライト燃焼完了！そのまま寝転んで10分自律神経ヨガへ",
           "image": "./images/exercises/transition_split_prep.jpg",
           "durationSeconds": 25,
-          "pulley": "マット / ベッド上OK",
-          "attachment": "枕やクッション準備",
+          "pulley": "ヨガマット / ホテルベッド上OK",
+          "attachment": "仰向けリラックス準備",
           "actionSteps": [
-            "① 照明を少し落としてもOK",
-            "② 仰向けでリラックス",
-            "③ 明日の月曜へフル充電"
+            "① お水をひと口飲む",
+            "② マットまたはベッドに仰向けになる",
+            "③ 寝たまま10分ヨガで心身をリセット"
           ],
-          "setupNote": "最後は寝たままできる癒やしヨガで1週間を締めくくります。",
+          "setupNote": "程よく体が温まりました！ここからは寝たままでできる10分間の自律神経ヨガ1本に集中して疲れを抜きます。",
           "cues": [
-            "そのまま眠くなるくらい脱力してOKです"
+            "膝や股関節に違和感があるポーズは浅めの角度で脱力してOKです"
           ],
-          "speech": "ラスト15分は、寝たままでできる自律神経リセットヨガです。明日からまた気持ちよくスタートできるよう、ゆっくり疲れを癒やしてくださいね。"
+          "speech": "ナイスパンチでした、体がポカポカしてきましたね！お水をひと口飲んだら、そのまま仰向けになって10分間の自律神経リセットヨガに入りましょう。"
         },
         {
           "type": "video",
-          "phase": "PART 3: AUTONOMIC NERVE RESET",
-          "badge": "Step 3（15分）：疲労回復・自律神経ヨガ",
-          "title": "B-life｜【寝る前のヨガ】全身の疲れを癒し、自律神経を整える #481",
+          "categoryType": "stretch_video",
+          "includeInBurnMode": true,
+          "phase": "PHASE 2: AUTONOMIC NERVE YOGA",
+          "badge": "Phase 2（10分）：寝たまま自律神経リセットヨガ",
+          "title": "B-Flow｜【寝たまま10分】自律神経を整え、安眠・疲労回復におすすめのヨガ #649",
           "channel": "B-Flow (Mariko)",
-          "videoId": "fJJrJ2dd1U4",
-          "startSeconds": 36,
-          "durationSeconds": 882,
-          "note": "深く穏やかな呼吸で心拍を整え、最高の回復モードへ入ります。",
-          "speech": "それではリラックスヨガ、スタートです。今日も1日、本当にお疲れ様でした。",
-          "endSeconds": 918,
-          "shortEndSeconds": 396
+          "videoId": "z4h3OH_VcVU",
+          "startSeconds": 28,
+          "durationSeconds": 620,
+          "note": "寝たまま骨盤・股関節まわりを優しく緩め、深い呼吸で翌週へ向けて自律神経を整えます。",
+          "speech": "それでは寝たまま10分間の自律神経ヨガ、スタートです。深い呼吸に身を任せて、1週間の疲れをゆったり手放していきましょう。",
+          "endSeconds": 648,
+          "shortEndSeconds": 388
         },
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "ストレッチ完了！姿勢を整えて仕上げの5分間瞑想へ",
+          "title": "ヨガ完了！そのまま目を閉じて仕上げの5分間瞑想へ",
           "image": "./images/exercises/meditation_prep.jpg",
           "durationSeconds": 25,
-          "pulley": "ヨガマット（あぐら or 仰向け）",
+          "pulley": "ヨガマット / ベッド上（仰向け or あぐら）",
           "attachment": "5分間マインドフルネス瞑想",
           "actionSteps": [
-            "① あぐら（または仰向け）で楽にする",
+            "① 仰向けのまま（またはあぐらで）楽にする",
             "② 肩の力を抜き目を軽く閉じる",
             "③ 鼻から吸ってゆっくり吐く呼吸へ"
           ],
           "setupNote": "最後は5分間の瞑想で自律神経と脳の疲れをリセットして締めくくります。",
           "cues": [
-            "膝が気になる場合は足を伸ばして座るか、仰向けで目を閉じてもOKです"
+            "膝が気になる場合は足を伸ばして座るか、仰向けのまま目を閉じてもOKです"
           ],
           "speech": "ストレッチお疲れ様でした！最後は5分間の瞑想で、脳の疲れと自律神経を穏やかに整えていきましょう。楽な姿勢になって、そっと目を閉じてくださいね。"
         },
         {
           "type": "daily_meditation",
-          "phase": "PHASE 4: 5min MEDITATION"
+          "phase": "PHASE 3: 5min MEDITATION"
         }
       ]
     },
@@ -252,8 +222,8 @@ window.WORKOUT_DATA = {
       "dayKey": 1,
       "dayLabel": "月曜",
       "shortTheme": "胸 集中",
-      "title": "CHEST DAY｜IROTEC 大胸筋フル稼働 ＆ フロア腹筋",
-      "subtitle": "プーリー交換なし！ピン操作だけで胸を追い込み、仰向け腹筋と股割りへ流れる40分",
+      "title": "CHEST DAY｜IROTEC 大胸筋フル稼働 ＆ 飛ばない全身燃焼",
+      "subtitle": "ピン操作だけで大胸筋を追い込み、ノンジャンプ全身エアロビ有酸素と股割りへ流れる高燃焼40分",
       "defaultStretchId": "split_road_1",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
@@ -405,34 +375,35 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "マシン完了！ヨガマットへ移動",
+          "title": "マシン完了！立位で飛ばない全身燃焼有酸素へ",
           "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 45,
-          "pulley": "ヨガマット",
-          "attachment": "仰向けスタンバイ",
+          "durationSeconds": 40,
+          "pulley": "ヨガマット上（立位ノンジャンプ）",
+          "attachment": "全身脂肪燃焼スタンバイ",
           "actionSteps": [
-            "① 水分を補給する",
-            "② ヨガマットに仰向けになる",
-            "③ 膝負荷ゼロの腹筋HIITへ"
+            "① 水分をしっかり補給する",
+            "② マットの上に立ってスペース確保",
+            "③ 9分間の飛ばない全身燃焼へ"
           ],
-          "setupNote": "胸トレ完走お疲れ様でした！お水を飲んでヨガマットに仰向けになりましょう。",
+          "setupNote": "大胸筋の追い込み完了！ここからは全身の心拍数を引き上げる9分間のノンジャンプ有酸素で一気に脂肪を燃やします！",
           "cues": [
-            "立ち上がりやジャンプ動作は一切ありません"
+            "ジャンプなし！膝が気になるステップは足踏み＋腕振りにアレンジOK"
           ],
-          "speech": "胸のマシンパート完走、お疲れ様でした！お水をひと口飲んで、ヨガマットに仰向けになってくださいね。次は膝に負担のかからない腹筋パートです！"
+          "speech": "胸のマシンパート完走、お疲れ様でした！お水をひと口飲んだらマットの上に立って、飛ばない全身有酸素で一気に心拍数を上げて脂肪を燃やしていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: HIIT",
-          "badge": "膝保護・フロア腹筋HIIT",
-          "title": "【8分完全版】腹筋サーキット（仰向け中心・ジャンプなし）",
-          "channel": "uFit (林ケイスケ)",
-          "videoId": "GoxIQp8VtTg",
-          "startSeconds": 4,
-          "durationSeconds": 488,
-          "note": "胸トレ後の脂肪燃焼を着火！首が疲れたら頭を床に置いたままお腹だけ丸めてもOKです。",
-          "speech": "ここからは8分間の腹筋サーキットです！動画に合わせて、無理のないペースで一緒にお腹を引き締めていきましょう！",
-          "endSeconds": 492
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: FULL-BODY BURN",
+          "badge": "膝保護・飛ばない全身燃焼（9分）",
+          "title": "【8分】飛ばない有酸素運動で楽しく全身燃焼！自宅でできるエアロビ有酸素【マンションOK】",
+          "channel": "Marina Takewaki",
+          "videoId": "yW5CYrCOpsw",
+          "startSeconds": 15,
+          "durationSeconds": 550,
+          "note": "ジャンプ一切なし！胸トレ後に上半身も大きく動かしてアフターバーンを着火します（膝を深く曲げる動きが出たら浅めステップ＋腕振りでOK）。",
+          "speech": "ここからは飛ばない全身エアロビ有酸素、スタートです！ジャンプなしで肩甲骨から大きく腕を動かして、楽しく脂肪を燃やしていきましょう！",
+          "endSeconds": 565
         },
         {
           "type": "transition",
@@ -744,76 +715,78 @@ window.WORKOUT_DATA = {
     "3": {
       "dayKey": 3,
       "dayLabel": "水曜",
-      "shortTheme": "有酸素・拳",
-      "title": "CARDIO & BOXING｜膝に優しいノンジャンプ燃焼デイ",
-      "subtitle": "週の真ん中はウエイト完全オフ！飛ばない有酸素＆ボクササイズ＋お尻深層ケアの40分",
+      "shortTheme": "有酸素・下半身",
+      "title": "LOWER & CARDIO｜寝たままお尻・内もも強化 ＆ 飛ばない脂肪燃焼",
+      "subtitle": "スクワットなし！寝たまま下半身に刺激を入れてから飛ばない有酸素で効率よく燃やす40分",
       "defaultStretchId": "split_road_3",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
           "type": "warmup",
           "phase": "PREP",
-          "title": "ウエイト休養日！マットの上でスタンバイ",
-          "image": "./images/exercises/warmup_shoulder_roll.jpg",
+          "title": "上半身ウエイト休養日！マットに仰向けで下半身着火へ",
+          "image": "./images/exercises/transition_mat_water.jpg",
           "durationSeconds": 35,
-          "pulley": "マシン不使用",
+          "pulley": "マシン不使用（自宅・ホテル共通）",
           "attachment": "ヨガマット ＋ 水分・タオル",
           "actionSteps": [
-            "① 肩と手首を軽く回す",
-            "② 水とタオルを手元に置く",
-            "③ 膝を曲げないルールを確認"
+            "① 水とタオルを手元に置く",
+            "② ヨガマットに仰向けになる",
+            "③ 寝たまま7分半のお尻・内ももトレから開始"
           ],
-          "setupNote": "水曜日は筋肉を超回復させつつ、飛ばない有酸素とパンチで心肺機能を引き上げます！",
+          "setupNote": "水曜日は有酸素の前に「寝たままできるお尻・内ももトレ」で下半身の大筋群を目覚めさせ、脂肪燃焼効率を一段引き上げます！",
           "cues": [
-            "動画内でスクワットが出たら「その場ジャブ連打」に置き換えて膝を守ります"
+            "スクワット・ランジは一切なし！膝に負担ゼロで下半身を鍛えます"
           ],
-          "speech": "お疲れ様です！水曜日はマシンをお休みして、膝に優しい有酸素とボクササイズでリフレッシュする日ですよ。もし動画の中で屈伸が出てきたら、上半身のパンチに置き換えて進めてくださいね！"
+          "speech": "お疲れ様です！水曜日はまず寝たままでできるお尻と内もものトレーニングで下半身にスイッチを入れてから、飛ばない有酸素で効率よく脂肪を燃やしていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 1: LOW-IMPACT CARDIO",
-          "badge": "飛ばない脂肪燃焼（15分）",
-          "title": "【マンションOK】飛ばない有酸素運動で効率よく体脂肪を燃やそう！",
-          "channel": "Marina Takewaki",
-          "videoId": "hXyamPHNhkk",
-          "startSeconds": 12,
-          "durationSeconds": 877,
-          "note": "ジャンプ一切なし！脚に負荷がかかる動きはウエストひねりやジャブにアレンジしてOK！",
-          "speech": "それでは前半15分の飛ばない有酸素、スタートです！マイペースで気持ちよく体を動かしていきましょう！",
-          "endSeconds": 889,
-          "shortEndSeconds": 373
+          "categoryType": "strength_video",
+          "phase": "PHASE 1: LYING GLUTE & INNER THIGH",
+          "badge": "膝保護・寝たままお尻＆内もも（7分半）",
+          "title": "【下半身は寝たままこれだけ！】効率良くお尻・腹筋・脚をキュッと引き締めるトレーニング",
+          "channel": "のがちゃんねる",
+          "videoId": "aqM2EqyQUig",
+          "startSeconds": 16,
+          "durationSeconds": 450,
+          "note": "ヒップリフト・横向き内もも上げ・クラムシェル・デッドバグまで全て寝たまま完結！スクワットゼロで膝を守りながら下半身を強化します。",
+          "speech": "まずは前半7分半、寝たままでできるお尻と内もものトレーニングです！ヒップリフトやクラムシェルで、膝に負担をかけずに下半身を引き締めていきましょう！",
+          "endSeconds": 466
         },
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "水分補給 ＆ 爽快3分ボクシングラッシュ",
-          "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 45,
-          "pulley": "マット上（立位または座位）",
-          "attachment": "シャドーボクシング準備",
+          "title": "下半身スイッチON！立ち上がって11分ノンジャンプ有酸素へ",
+          "image": "./images/exercises/warmup_shoulder_roll.jpg",
+          "durationSeconds": 35,
+          "pulley": "マット上（立位ノンジャンプ）",
+          "attachment": "脂肪燃焼ダンス準備",
           "actionSteps": [
             "① お水をしっかり飲む",
-            "② 軽く深呼吸",
-            "③ ラスト3分パンチ連打へ"
+            "② ゆっくり立ち上がって呼吸を整える",
+            "③ 11分間の飛ばない脂肪燃焼へ"
           ],
-          "setupNote": "いい汗が出てきました！仕上げの3分ボクシングでストレスも吹き飛ばしましょう！",
+          "setupNote": "お尻と内ももが温まったことで、ここからの有酸素運動の脂肪燃焼効率が最大化します！",
           "cues": [
-            "椅子やベッドに座ったままパンチしても効果抜群です"
+            "⚠️ 膝を曲げるステップが出たら、膝は曲げず足踏み＆上半身ツイストに置換OK"
           ],
-          "speech": "いい汗が出てきましたね！お水を飲んで一息ついたら、仕上げの3分ボクシングでスカッとパンチを打ち込みましょう！"
+          "speech": "お尻と内ももがしっかり温まりましたね！お水を飲んだら立ち上がって、11分間の飛ばない脂肪燃焼ダンスでたっぷり汗をかいていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: BOXERCISE",
-          "badge": "爽快ボクシング仕上げ",
-          "title": "【3分ボクシングダンス】二の腕と腹筋を鍛えるボクシングエクササイズ",
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: NON-JUMP CARDIO",
+          "badge": "マンションOK・飛ばない脂肪燃焼（11分）",
+          "title": "【地獄の11分】マンションOK！飛ばない脂肪燃焼ダンスで全身の脂肪をみるみる燃やす！",
           "channel": "Marina Takewaki",
-          "videoId": "DpANRK3AldY",
-          "startSeconds": 10,
-          "durationSeconds": 167,
-          "note": "肩甲骨からパンチを繰り出すと背中の血流も一気に良くなります！",
-          "speech": "さあ、3分間のボクシングパートです！肩甲骨からパンチを繰り出して、お腹まわりを引き締めていきましょう！",
-          "endSeconds": 177
+          "videoId": "KxzZJwmB8qc",
+          "startSeconds": 16,
+          "durationSeconds": 680,
+          "note": "ジャンプなし！万一しゃがむ動きや膝に響くステップがあれば、膝を曲げず上半身のパンチ・ツイストに置き換えてOKです！",
+          "speech": "それでは11分間の飛ばない脂肪燃焼有酸素、スタートです！膝に違和感がある動きは上半身のツイストやパンチに変えて、マイペースで燃やしていきましょう！",
+          "endSeconds": 696,
+          "shortEndSeconds": 380
         },
         {
           "type": "transition",
@@ -840,6 +813,7 @@ window.WORKOUT_DATA = {
         },
         {
           "type": "video",
+          "categoryType": "stretch_video",
           "phase": "PHASE 3+: BONUS HIP CARE",
           "badge": "仕上げ6分：足の付け根＆内もも",
           "title": "【6分集中】内もも・足の付け根を引き締める簡単ストレッチ",
@@ -1032,34 +1006,35 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "肩トレ完了！ヨガマットへ移動",
+          "title": "肩トレ完了！立位ノンジャンプ10分有酸素へ",
           "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 45,
-          "pulley": "ヨガマット",
-          "attachment": "仰向けスタンバイ",
+          "durationSeconds": 40,
+          "pulley": "ヨガマット上（立位ノンジャンプ）",
+          "attachment": "上半身＆体幹連動有酸素",
           "actionSteps": [
             "① 水分補給をする",
-            "② ヨガマットに仰向けになる",
-            "③ 8分腹筋サーキットへ"
+            "② マットの上に立って肩の力を抜く",
+            "③ 10分間の飛ばない全身有酸素へ"
           ],
-          "setupNote": "肩まわりが綺麗にパンプしました！マットへ移動して腹筋パートに入りましょう。",
+          "setupNote": "肩まわりが綺麗にパンプしました！そのまま立位ノンジャンプ有酸素（パンチ＆上半身・体幹中心）で脂肪燃焼を加速させます。",
           "cues": [
-            "呼吸を整えてスタンバイ"
+            "スクワット・ジャンプなし！温まった肩甲骨から大きく動きます"
           ],
-          "speech": "肩のマシンパート完走です、お疲れ様でした！お水を飲んでヨガマットに横になってくださいね。次は腹筋サーキットにいきますよ！"
+          "speech": "肩のマシンパート完走です、お疲れ様でした！お水を飲んだら立ったまま、パンチや上半身の動きが中心の10分間ノンジャンプ有酸素に入りましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: HIIT",
-          "badge": "膝保護・フロア腹筋HIIT",
-          "title": "【8分完全版】腹筋サーキット（フロア集中）",
-          "channel": "uFit (林ケイスケ)",
-          "videoId": "GoxIQp8VtTg",
-          "startSeconds": 4,
-          "durationSeconds": 488,
-          "note": "おへそを覗き込む意識で丁寧にお腹を縮めましょう！",
-          "speech": "8分間の腹筋サーキット、スタートです！腰が反らないようにおへそを床に近づけて、丁寧にお腹に効かせていきましょう！",
-          "endSeconds": 492
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: STANDING CARDIO",
+          "badge": "膝保護・立位ノンジャンプ有酸素（10分）",
+          "title": "【10分有酸素】朝や食後に！飛ばない有酸素運動で自宅で汗を流して全身脂肪燃焼！【マンションOK】",
+          "channel": "Marina Takewaki",
+          "videoId": "2twE4Fit9Vw",
+          "startSeconds": 8,
+          "durationSeconds": 598,
+          "note": "スクワット・ジャンプなし！パンチングや上半身・体幹連動の動きで心拍数を上げ、肩トレ後の代謝を一気に引き上げます。",
+          "speech": "10分間の飛ばない全身有酸素、スタートです！温まった肩まわりを大きく動かして、気持ちよく汗をかいていきましょう！",
+          "endSeconds": 606
         },
         {
           "type": "transition",
@@ -1368,77 +1343,102 @@ window.WORKOUT_DATA = {
     "6": {
       "dayKey": 6,
       "dayLabel": "土曜",
-      "shortTheme": "回復ヨガ・深開脚",
-      "title": "ACTIVE RECOVERY｜肩甲骨リリースヨガ ＆ 長尺ディープ股割り",
-      "subtitle": "土日は痛めつけないご褒美ケア！平日の上半身トレの張りを抜き、時間をかけて股割りを深める40分",
-      "defaultStretchId": "split_road_1",
+      "shortTheme": "下半身・週末燃焼",
+      "title": "LOWER BODY & BURN｜寝たまま美尻・内もも強化 ＆ 滝汗ボクシング有酸素",
+      "subtitle": "スクワット・ジャンプなし！寝たまま下半身強化10分＋滝汗ボクシング11分＋股割り＋瞑想で達成感抜群の42分",
+      "defaultStretchId": "split_road_5",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
           "type": "warmup",
           "phase": "PREP",
-          "title": "週末リラックス準備｜マットで深呼吸",
-          "image": "./images/exercises/transition_split_prep.jpg",
-          "durationSeconds": 30,
+          "title": "週末燃焼スタンバイ｜まずはマット（またはベッド）に仰向け！",
+          "image": "./images/exercises/transition_mat_water.jpg",
+          "durationSeconds": 35,
           "pulley": "器具なし（自宅・ホテル共通）",
-          "attachment": "ヨガマット ＋ クッション",
+          "attachment": "ヨガマット または ベッド・バスタオル",
           "actionSteps": [
-            "① ゆったり座って目を閉じる",
-            "② 肩の力をストンと抜く",
-            "③ 前半ヨガ ➔ 後半ディープ開脚"
+            "① お水とタオルを手元に用意する",
+            "② マット（またはベッド）に仰向けになる",
+            "③ 前半10分：寝たまま美尻＆内もも ➔ 後半11分：滝汗ボクシング"
           ],
-          "setupNote": "土曜日は追い込みゼロ。前半18分は肩甲骨・上半身ほぐしヨガ、後半20分は長尺のディープ開脚です。",
+          "setupNote": "土曜日は膝を守りながら下半身を鍛え、しっかり汗をかく週末燃焼デイです！前半は100%寝たままでお尻と内ももを強化します。",
           "cues": [
-            "膝に違和感があるポーズはあぐらや長座に変えてOK"
+            "スクワットやランジは一切入らないので膝に安心です"
           ],
-          "speech": "土曜日ですね、1週間本当にお疲れ様でした！今日は筋肉を痛めつけず、ヨガと長めの開脚ストレッチでじっくり体を癒やしていきましょうね。"
+          "speech": "土曜日ですね！今日は膝に負担をかけずに寝たままでお尻と内ももをしっかり鍛えてから、ボクシング有酸素で気持ちよく汗を流していきましょう！"
         },
         {
           "type": "video",
-          "phase": "PART 1: UPPER BODY YOGA",
-          "badge": "前半18分：肩甲骨・上半身ほぐし",
-          "title": "B-life｜肩甲骨をほぐすヨガ 肩こり・腰痛さようなら！ #62",
+          "categoryType": "strength_video",
+          "phase": "PHASE 1: LOWER BODY & GLUTE",
+          "badge": "Phase 1（10分）：寝たまま美尻・内もも強化",
+          "title": "B-Flow｜【寝たまま10分】プリっと上向きヒップに！ 自宅で美尻を手に入れる - SHINE #561",
           "channel": "B-Flow (Mariko)",
-          "videoId": "IaO7CKkB8d8",
-          "startSeconds": 45,
-          "durationSeconds": 1057,
-          "note": "平日の筋トレやデスクワークで張った胸・背中・肩甲骨まわりが驚くほど軽くなります。",
-          "speech": "前半は肩甲骨をほぐすヨガです。深い呼吸に合わせて、上半身の張りをじんわりほどいていきましょう。",
-          "endSeconds": 1102,
-          "shortEndSeconds": 406
+          "videoId": "W6fpJmcKV24",
+          "startSeconds": 41,
+          "durationSeconds": 619,
+          "note": "ヒップリフト（両足・片足）・内ももリフト・クラムシェル・うつ伏せレッグクロスまで全て寝たまま完結！お尻と内ももを徹底強化します。",
+          "speech": "まずは前半10分間、寝たままでできる美尻と内ももの強化トレーニングです！お尻の筋肉を意識して、丁寧に効かせていきましょう！",
+          "endSeconds": 660,
+          "shortEndSeconds": 391
         },
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "水分補給 ＆ 後半20分ディープ股割りへ",
-          "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 30,
-          "pulley": "ヨガマット",
-          "attachment": "ディープストレッチ",
+          "title": "下半身強化完了！水分補給して11分滝汗ボクシング有酸素へ",
+          "image": "./images/exercises/warmup_shoulder_roll.jpg",
+          "durationSeconds": 35,
+          "pulley": "マット上（立位 または ベッド端座位可）",
+          "attachment": "滝汗ボクシング準備",
           "actionSteps": [
-            "① お水をひと口飲む",
-            "② 骨盤を楽に立てる",
-            "③ 20分間の深層開脚へ"
+            "① お水をしっかり飲む",
+            "② 立ち上がって肩と手首を軽く振る",
+            "③ 11分間のボクシング有酸素で全身燃焼！"
           ],
-          "setupNote": "上半身が軽くなりました！後半は1ポーズを長くキープして股割りの可動域を一段引き上げます。",
+          "setupNote": "お尻と下半身に火がつきました！ここからボクシング有酸素で一気に心拍数を上げ、週末最高の滝汗をかきましょう！",
           "cues": [
-            "7割の伸びで脱力するのが一番柔らかくなります"
+            "⚠️ ダッキング（しゃがみ）やキックで膝が気になる場合は、膝を曲げずジャブ・ワンツー連打に置換OK！"
           ],
-          "speech": "肩まわりがスッキリしましたね！お水をひと口飲んだら、後半は20分間かけてじっくり股関節と全身を深層から伸ばしていきましょう。"
+          "speech": "お尻と内ももにしっかり効きましたね！お水を飲んだら立ち上がって、後半は11分間のボクシング有酸素でスカッと滝汗をかいていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PART 2: DEEP SPLIT & FULL BODY",
-          "badge": "後半23分：お尻・股関節・内ももディープ開脚",
-          "title": "オガトレ｜お尻・股関節〜内もも深層ディープ開脚セクション（全18種目）",
-          "channel": "オガトレ",
-          "videoId": "sQNv7j0N0sw",
-          "startSeconds": 89,
-          "durationSeconds": 1364,
-          "note": "普段の12分では届かない深層筋膜までじんわり緩みます。",
-          "speech": "それではディープストレッチ、スタートです。無理に押さず、重力と呼吸に身を任せてゆっくり伸ばしてくださいね。",
-          "endSeconds": 1453,
-          "shortEndSeconds": 422
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: WEEKEND BOXING BURN",
+          "badge": "Phase 2（11分）：滝汗ボクシング有酸素",
+          "title": "【10分滝汗】ストレス発散しながら代謝爆上げ!!絶対に息があがるボクシング有酸素",
+          "channel": "Marina Takewaki",
+          "videoId": "Dd-obehu2ls",
+          "startSeconds": 15,
+          "durationSeconds": 640,
+          "note": "⚠️ しゃがむ動作（ダッキング）は膝を曲げず、上体を軽く揺らすかパンチ連打に置き換えてOK！ホテルでは足音が出ないすり足で行います。",
+          "speech": "それでは週末の滝汗ボクシング有酸素、スタートです！しゃがむ動きは膝を曲げずに上半身のパンチに変えて、思いっきりストレスも発散しましょう！",
+          "endSeconds": 655,
+          "shortEndSeconds": 375
+        },
+        {
+          "type": "transition",
+          "phase": "TRANSITION",
+          "title": "滝汗フィニッシュ！温まり切った体で股割りストレッチへ",
+          "image": "./images/exercises/transition_split_prep.jpg",
+          "durationSeconds": 30,
+          "pulley": "ヨガマット / ベッド上OK",
+          "attachment": "開脚ストレッチ",
+          "actionSteps": [
+            "① 大きく深呼吸して心拍を整える",
+            "② 汗を拭いて水分補給",
+            "③ 約10分間の股割りストレッチへ"
+          ],
+          "setupNote": "最高の週末ワークアウトでした！しっかり温まった股関節とお尻・裏ももを気持ちよく伸ばします。",
+          "cues": [
+            "7割の心地よい伸びで呼吸を続けましょう"
+          ],
+          "speech": "滝汗ボクシング完走、最高の達成感ですね！お水を飲んで呼吸を整えたら、温まりきった体で気持ちよく股割りストレッチに入りましょう。"
+        },
+        {
+          "type": "daily_stretch",
+          "phase": "PHASE 3: SPLIT STRETCH"
         },
         {
           "type": "transition",
@@ -1610,34 +1610,35 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "胸パンプ完了！床バスタオル（またはベッド）へ",
-          "image": "./images/exercises/hotel_floor_crunch.jpg",
-          "durationSeconds": 45,
-          "pulley": "床バスタオル または ベッド上",
-          "attachment": "仰向けスタンバイ",
+          "title": "胸パンプ完了！客室で静かに飛ばない全身燃焼へ",
+          "image": "./images/exercises/transition_mat_water.jpg",
+          "durationSeconds": 40,
+          "pulley": "ベッド横の省スペース（すり足・静音）",
+          "attachment": "静音ノンジャンプ有酸素",
           "actionSteps": [
             "① 水分を摂る",
-            "② バスタオルの上（または固めのベッド）に仰向け",
-            "③ 足音ゼロの腹筋HIITへ"
+            "② ベッド横（バスタオル上）に立つ",
+            "③ 足音ゼロの9分全身燃焼へ"
           ],
-          "setupNote": "器具なしでも大胸筋が熱くなりました！そのまま静音フロア腹筋HIITへ入ります。",
+          "setupNote": "器具なしでも大胸筋が熱くなりました！そのままジャンプなし・足音ゼロの全身有酸素で脂肪を一気に燃やします。",
           "cues": [
-            "下の階に一切響かない仰向けメニューです"
+            "階下に響かないようすり足（またはベッド座位の上半身動き）でOK！"
           ],
-          "speech": "ホテルでの胸パート完走、ナイスパンプです！お水を飲んだら、バスタオルの上かベッドの上に仰向けになってくださいね。静かにできる腹筋パートに入りますよ！"
+          "speech": "ホテルでの胸パート完走、ナイスパンプです！お水を飲んだら、お部屋でも足音が響かない飛ばない全身有酸素でしっかり脂肪を燃やしていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: SILENT HIIT",
-          "badge": "ホテルOK・完全静音フロア腹筋",
-          "title": "【8分完全版】腹筋サーキット（仰向け・足音ゼロ）",
-          "channel": "uFit (林ケイスケ)",
-          "videoId": "GoxIQp8VtTg",
-          "startSeconds": 4,
-          "durationSeconds": 488,
-          "note": "ホテルの床やベッドの上でも静かに追い込める8分間です！",
-          "speech": "8分間の静音腹筋サーキット、スタートです！反動を使わずお腹の力だけでじっくり効かせていきましょう！",
-          "endSeconds": 492
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: SILENT FULL-BODY BURN",
+          "badge": "ホテルOK・飛ばない全身燃焼（9分）",
+          "title": "【8分】飛ばない有酸素運動で楽しく全身燃焼！自宅でできるエアロビ有酸素【マンションOK】",
+          "channel": "Marina Takewaki",
+          "videoId": "yW5CYrCOpsw",
+          "startSeconds": 15,
+          "durationSeconds": 550,
+          "note": "ジャンプ一切なし！ホテル客室ではすり足＋大きく上半身を動かす意識で行うと完全無音で滝汗をかけます。",
+          "speech": "ここからは飛ばない全身エアロビ有酸素、スタートです！ジャンプなしで肩甲骨から大きく腕を動かして、楽しく脂肪を燃やしていきましょう！",
+          "endSeconds": 565
         },
         {
           "type": "transition",
@@ -1935,75 +1936,77 @@ window.WORKOUT_DATA = {
       "dayKey": 3,
       "dayLabel": "水曜",
       "shortTheme": "有酸素(ホテル)",
-      "title": "HOTEL CARDIO｜客室で足音ゼロ！飛ばない燃焼＆ボクシング",
-      "subtitle": "元々器具なしのノンジャンプメニューだからホテル客室と相性100%！静かに汗をかき股関節をほぐす40分",
+      "title": "HOTEL LOWER & CARDIO｜ベッドで寝たまま美尻＆客室静音燃焼",
+      "subtitle": "器具なし・足音ゼロ！ベッド上で寝たままお尻・内ももを鍛えてから飛ばない有酸素で汗をかく40分",
       "defaultStretchId": "split_road_3",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
           "type": "warmup",
           "phase": "PREP (HOTEL)",
-          "title": "ホテル静音有酸素スタンバイ！",
-          "image": "./images/exercises/warmup_shoulder_roll.jpg",
+          "title": "ホテル下半身＆静音有酸素スタンバイ！",
+          "image": "./images/exercises/transition_mat_water.jpg",
           "durationSeconds": 35,
-          "pulley": "ベッド横の省スペース（半畳でOK）",
+          "pulley": "ホテルベッド上（または床バスタオル）",
           "attachment": "バスタオル ＋ お水",
           "actionSteps": [
-            "① 足裏を床につけたままステップは踏まない",
-            "② 屈伸動作は上半身ツイスト＆パンチに置換",
-            "③ お水を手元に置く"
+            "① お水を手元に置く",
+            "② ベッド（または床タオル）に仰向けになる",
+            "③ 寝たまま7分半のお尻・内ももトレから開始"
           ],
-          "setupNote": "ホテルの階下に一切響かない「すり足・上半身連動」でたっぷり汗をかきましょう！",
+          "setupNote": "出張先でも膝に負担ゼロ！まずは寝たままお尻と内ももに刺激を入れてから、足音ゼロの有酸素へ繋げます。",
           "cues": [
-            "ベッドに座ったまま上半身だけ動かしても十分な有酸素になります"
+            "スクワット・ジャンプは一切ないので客室でも完全無音です"
           ],
-          "speech": "出張先の水曜日ですね！今日は筋トレをお休みして、ホテルのお部屋でも音が響かない飛ばない有酸素とボクササイズでリフレッシュしましょう！"
+          "speech": "お疲れ様です！水曜日はまず寝たままでできるお尻と内もものトレーニングで下半身にスイッチを入れてから、飛ばない有酸素で効率よく脂肪を燃やしていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 1: HOTEL SILENT CARDIO",
-          "badge": "ホテル・マンションOK（15分）",
-          "title": "【マンションOK】飛ばない有酸素運動で効率よく体脂肪を燃やそう！",
-          "channel": "Marina Takewaki",
-          "videoId": "hXyamPHNhkk",
-          "startSeconds": 12,
-          "durationSeconds": 877,
-          "note": "足音が鳴りそうな動きや膝屈伸は、その場でのウエストひねりやジャブ連打に変えてOK！",
-          "speech": "それでは15分間の飛ばない有酸素、スタートです！足音が出ないよう上半身を大きく使って汗をかいていきましょう！",
-          "endSeconds": 889,
-          "shortEndSeconds": 373
+          "categoryType": "strength_video",
+          "phase": "PHASE 1: HOTEL LYING GLUTE & THIGH",
+          "badge": "ホテルOK・寝たままお尻＆内もも（7分半）",
+          "title": "【下半身は寝たままこれだけ！】効率良くお尻・腹筋・脚をキュッと引き締めるトレーニング",
+          "channel": "のがちゃんねる",
+          "videoId": "aqM2EqyQUig",
+          "startSeconds": 16,
+          "durationSeconds": 450,
+          "note": "ベッドの上や床バスタオルの上でそのまま実施OK！ヒップリフト・内もも上げ・クラムシェルで下半身を強化します。",
+          "speech": "まずは前半7分半、寝たままでできるお尻と内もものトレーニングです！ヒップリフトやクラムシェルで、膝に負担をかけずに下半身を引き締めていきましょう！",
+          "endSeconds": 466
         },
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "水分補給 ＆ 座ってOK！3分ボクシング",
-          "image": "./images/exercises/transition_mat_water.jpg",
-          "durationSeconds": 45,
-          "pulley": "立位 または ベッド端座位",
-          "attachment": "シャドーボクシング",
+          "title": "下半身スイッチON！ベッド横で11分静音有酸素へ",
+          "image": "./images/exercises/warmup_shoulder_roll.jpg",
+          "durationSeconds": 35,
+          "pulley": "ベッド横の省スペース（半畳・すり足）",
+          "attachment": "静音脂肪燃焼ダンス",
           "actionSteps": [
             "① お水をしっかり飲む",
-            "② ベッド端に座るか足を固定して立つ",
-            "③ 3分パンチ連打へ"
+            "② ベッド横に立ち、すり足スタンスを確認",
+            "③ 11分間の飛ばない脂肪燃焼へ"
           ],
-          "setupNote": "仕上げは3分ボクシング！ベッドの端に座ってパンチを打ち込むと膝ゼロ負荷＆完全無音で最高です！",
+          "setupNote": "下半身が温まった状態で飛ばない有酸素へ！足音が鳴りそうなステップはすり足＋上半身ツイストで完全無音になります。",
           "cues": [
-            "お腹をひねりながら打つとウエストに効きます"
+            "ベッド端に座ったまま上半身を大きく動かしても効果抜群です"
           ],
-          "speech": "いい汗をかきましたね！お水を飲んだら、仕上げの3分ボクシングです。ベッドの端に座ったままパンチしてもすごく効きますよ！"
+          "speech": "お尻と内ももがしっかり温まりましたね！お水を飲んだら立ち上がって、11分間の飛ばない脂肪燃焼ダンスでたっぷり汗をかいていきましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: SILENT BOXING",
-          "badge": "無音パンチ仕上げ",
-          "title": "【3分ボクシングダンス】二の腕と腹筋を鍛えるボクシングエクササイズ",
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: HOTEL SILENT CARDIO",
+          "badge": "ホテル・マンションOK（11分）",
+          "title": "【地獄の11分】マンションOK！飛ばない脂肪燃焼ダンスで全身の脂肪をみるみる燃やす！",
           "channel": "Marina Takewaki",
-          "videoId": "DpANRK3AldY",
-          "startSeconds": 10,
-          "durationSeconds": 167,
-          "note": "肩甲骨からシャープにパンチを繰り出しましょう！",
-          "speech": "3分ボクシング、スタートです！リズミカルにパンチを繰り出していきましょう！",
-          "endSeconds": 177
+          "videoId": "KxzZJwmB8qc",
+          "startSeconds": 16,
+          "durationSeconds": 680,
+          "note": "ジャンプなし！客室ではすり足を意識し、しゃがむ動きは膝を曲げず上半身のパンチ・ツイストに置き換えましょう。",
+          "speech": "それでは11分間の飛ばない脂肪燃焼有酸素、スタートです！膝に違和感がある動きは上半身のツイストやパンチに変えて、マイペースで燃やしていきましょう！",
+          "endSeconds": 696,
+          "shortEndSeconds": 380
         },
         {
           "type": "transition",
@@ -2030,6 +2033,7 @@ window.WORKOUT_DATA = {
         },
         {
           "type": "video",
+          "categoryType": "stretch_video",
           "phase": "PHASE 3+: BONUS HIP CARE",
           "badge": "仕上げ6分：足の付け根＆内もも",
           "title": "【6分集中】内もも・足の付け根を引き締める簡単ストレッチ",
@@ -2208,34 +2212,35 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "肩パンプ完了！そのまま仰向けで腹筋HIITへ",
-          "image": "./images/exercises/hotel_floor_crunch.jpg",
-          "durationSeconds": 45,
-          "pulley": "ベッド または 床バスタオル",
-          "attachment": "仰向けスタンバイ",
+          "title": "肩パンプ完了！客室で静かに10分立位ノンジャンプ有酸素へ",
+          "image": "./images/exercises/transition_mat_water.jpg",
+          "durationSeconds": 40,
+          "pulley": "ベッド横の省スペース（すり足・立位）",
+          "attachment": "静音ノンジャンプ有酸素",
           "actionSteps": [
             "① お水を飲む",
-            "② そのまま仰向けに寝返りを打つ",
-            "③ 8分静音腹筋へ"
+            "② ベッド横に立ち肩の力を抜く",
+            "③ 足音ゼロの10分全身有酸素へ"
           ],
-          "setupNote": "うつ伏せからそのままコロンと仰向けになるだけで腹筋パートへ入れます！",
+          "setupNote": "温まった肩甲骨から大きく腕を動かし、ジャンプなし・足音ゼロで全身の脂肪を燃やします！",
           "cues": [
-            "移動ゼロで流れるように進みます"
+            "すり足またはベッド端座位での上半身動きでも十分燃えます"
           ],
-          "speech": "肩パート完走、お疲れ様でした！お水をひと口飲んだら、そのままコロンと仰向けになって静音腹筋サーキットに入りましょう！"
+          "speech": "肩のパート完走、お疲れ様でした！お水をひと口飲んだら立ったまま、パンチや上半身の動きが中心の10分間ノンジャンプ有酸素に入りましょう！"
         },
         {
           "type": "video",
-          "phase": "PHASE 2: SILENT HIIT",
-          "badge": "ホテルOK・静音フロア腹筋",
-          "title": "【8分完全版】腹筋サーキット（フロア集中）",
-          "channel": "uFit (林ケイスケ)",
-          "videoId": "GoxIQp8VtTg",
-          "startSeconds": 4,
-          "durationSeconds": 488,
-          "note": "腰を痛めないようおへそを覗き込みながらお腹を丸めましょう！",
-          "speech": "8分間の腹筋サーキット、スタートです！呼吸に合わせてお腹を引き締めていきましょう！",
-          "endSeconds": 492
+          "categoryType": "cardio_video",
+          "phase": "PHASE 2: HOTEL STANDING CARDIO",
+          "badge": "ホテルOK・立位ノンジャンプ有酸素（10分）",
+          "title": "【10分有酸素】朝や食後に！飛ばない有酸素運動で自宅で汗を流して全身脂肪燃焼！【マンションOK】",
+          "channel": "Marina Takewaki",
+          "videoId": "2twE4Fit9Vw",
+          "startSeconds": 8,
+          "durationSeconds": 598,
+          "note": "スクワット・ジャンプなし！客室でも静かにパンチ＆上半身・体幹連動でしっかり汗をかけます。",
+          "speech": "10分間の飛ばない全身有酸素、スタートです！温まった肩まわりを大きく動かして、気持ちよく汗をかいていきましょう！",
+          "endSeconds": 606
         },
         {
           "type": "transition",
