@@ -69,14 +69,66 @@ body[data-phase="MEDITATION"] {
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
   width: 100%;
-  height: 100dvh;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background: var(--bg-canvas);
+  overscroll-behavior: none;
+  /* iPad全画面・Safe Area境界で万一余白が生じても白帯にならずヘッダー濃紺と一体化させる */
+  background-color: var(--brand-topbar);
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
   user-select: none;
+}
+
+/* WebKit (iPad Safari / Chrome) Fullscreen API のデフォルト白背景＆margin:auto中央寄せによる上部白帯バグを完全封殺 */
+html:fullscreen,
+html:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: var(--brand-topbar) !important;
+}
+html:fullscreen body,
+html:-webkit-full-screen body,
+body:fullscreen,
+body:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: var(--bg-canvas) !important;
+}
+:fullscreen::backdrop,
+:-webkit-full-screen::backdrop {
+  background-color: var(--brand-topbar) !important;
 }
 
 button {
@@ -118,6 +170,8 @@ button {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  width: 100%;
+  background-color: var(--brand-topbar);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   position: relative;
   z-index: 20;
@@ -125,8 +179,8 @@ button {
 
 /* 1段目：超ダークネイビー・ブランドバー (#0B0F19) */
 .topbar {
-  min-height: 44px;
-  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  min-height: calc(44px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -269,6 +323,11 @@ button {
 .icon-btn.muted {
   opacity: 0.5;
 }
+.icon-btn.fs-active {
+  background: rgba(234, 88, 12, 0.25);
+  border-color: var(--brand-orange);
+  color: #ffffff;
+}
 
 /* 2段目：安全オレンジ・グローバル曜日ナビ帯 (#EA580C) */
 .orange-nav-bar {
@@ -325,12 +384,15 @@ button {
 
 /* ==================== メインコックピット（2カラム記事＋サイドバー構造） ==================== */
 .cockpit {
-  height: calc(100dvh - 78px);
+  flex: 1 1 0%;
+  width: 100%;
+  height: auto;
   min-height: 0;
   max-width: 1480px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.52fr) minmax(320px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 12px;
   padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
@@ -348,6 +410,10 @@ button {
   display: flex;
   flex-direction: column;
 }
+.stage-pane.mode-video {
+  background: #000000;
+  border-color: #0f172a;
+}
 
 /* YouTubeコンテナ */
 .yt-stage-container {
@@ -362,9 +428,13 @@ button {
 }
 .yt-stage-container iframe,
 #ytPlayer {
+  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: none;
+  background: #000000;
 }
 
 .stage-pane.mode-video .yt-stage-container {
@@ -375,6 +445,7 @@ button {
 }
 .stage-pane.mode-video .coach-board {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -2074,9 +2145,12 @@ body[data-phase="WORK"] .visual-guide-frame {
   }
 
   .cockpit {
-    height: calc(100dvh - 78px);
+    flex: 1 1 0%;
+    width: 100%;
+    height: auto;
+    min-height: 0;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(320px, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(300px, 1.12fr) minmax(0, 1fr);
     gap: 10px;
     padding: 10px 12px;
   }
@@ -2114,9 +2188,9 @@ body[data-phase="WORK"] .visual-guide-frame {
 /* ==================== 3. スマホ横画面（低ハイト: ~520px・landscape） ==================== */
 @media (max-height: 520px) and (orientation: landscape) {
   .topbar {
-    min-height: 34px;
-    height: 34px;
-    padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+    min-height: calc(34px + env(safe-area-inset-top, 0px));
+    height: auto;
+    padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
     border-bottom-width: 2px;
     gap: 6px;
   }
@@ -2155,10 +2229,14 @@ body[data-phase="WORK"] .visual-guide-frame {
     padding: 0 6px;
   }
   .cockpit {
-    height: calc(100dvh - 60px);
+    flex: 1 1 0%;
+    width: 100%;
+    height: auto;
+    min-height: 0;
     padding: 5px max(8px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
     gap: 6px;
     grid-template-columns: minmax(0, 1.36fr) minmax(268px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
   .coach-board {
     padding: 5px 7px;
@@ -2281,17 +2359,46 @@ body[data-phase="WORK"] .visual-guide-frame {
 
 /* ==================== 4. スマホ縦画面（〜679px・portrait：出張ホテルでも片手操作・横はみ出しゼロ） ==================== */
 @media (max-width: 679px) and (orientation: portrait) {
-  html, body {
-    overflow-x: hidden;
-    overflow-y: auto;
-    height: auto;
-    min-height: 100dvh;
+  html {
+    position: static !important;
+    inset: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+    background-color: var(--brand-topbar) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html:fullscreen,
+  html:-webkit-full-screen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background-color: var(--brand-topbar) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body,
+  html:fullscreen body,
+  html:-webkit-full-screen body,
+  body:fullscreen,
+  body:-webkit-full-screen {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    min-height: 100% !important;
+    background-color: var(--bg-canvas) !important;
   }
 
   /* 3段グリッドヘッダー：1段目[ロゴ＋アイコン] / 2段目[自宅・ホテル＋通常・時短・ケア] / 3段目[進行バー] */
   .topbar {
+    min-height: 0;
     height: auto;
-    padding: 7px 9px 6px;
+    padding: calc(7px + env(safe-area-inset-top, 0px)) 9px 6px;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -2362,8 +2469,11 @@ body[data-phase="WORK"] .visual-guide-frame {
   }
 
   .cockpit {
+    flex: none;
+    width: 100%;
     height: auto;
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     gap: 9px;
     padding: 8px 8px calc(18px + env(safe-area-inset-bottom));
   }

@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.6.0 — 休憩/次セットUI分離・実時刻タイマー・途中再開・ホテル即時同期・スマホ縦16:9最適化
+// 筋トレNOW スタジオ v4.7.1 — iPad全画面モード安定化（上部白帯解消・100dvh脱却・Safe Area＆YouTube切替ずれ防止）
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.7.0';
-  const APP_BUILD_ID = '20261125-v470';
+  const APP_VERSION = '4.7.1';
+  const APP_BUILD_ID = '20261230-v471';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -397,6 +397,41 @@
     syncKeyForm: document.getElementById('syncKeyForm'),
     syncKeyInput: document.getElementById('syncKeyInput')
   };
+
+  // -------------------- Fullscreen & Viewport Stabilization --------------------
+  function isScrollablePortraitViewport() {
+    return window.innerWidth <= 679 && window.innerHeight >= window.innerWidth;
+  }
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function stabilizeFullscreenViewport() {
+    const fs = isFullscreenActive();
+    if (document.documentElement) {
+      document.documentElement.dataset.fullscreen = fs ? '1' : '0';
+    }
+    if (el.fullscreenBtn) {
+      el.fullscreenBtn.classList.toggle('fs-active', fs);
+    }
+    if (!isScrollablePortraitViewport()) {
+      if (window.scrollX !== 0 || window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
+      if (
+        document.documentElement &&
+        (document.documentElement.scrollTop !== 0 || document.documentElement.scrollLeft !== 0)
+      ) {
+        document.documentElement.scrollTop = 0;
+        document.documentElement.scrollLeft = 0;
+      }
+      if (document.body && (document.body.scrollTop !== 0 || document.body.scrollLeft !== 0)) {
+        document.body.scrollTop = 0;
+        document.body.scrollLeft = 0;
+      }
+    }
+  }
 
   // -------------------- Helpers --------------------
   function resolveInitialLocation() {
@@ -2252,6 +2287,7 @@
     const initialVideoId = firstUpcoming ? firstUpcoming.videoId : DATA.irotecDemoVideoId;
     const vars = {
       playsinline: 1,
+      fs: 0,
       rel: 0,
       modestbranding: 1,
       controls: 1,
@@ -2277,12 +2313,11 @@
           try {
             const ifr = state.ytPlayer.getIframe && state.ytPlayer.getIframe();
             if (ifr) {
-              const curAllow = String(ifr.getAttribute('allow') || '');
-              if (!curAllow.includes('autoplay')) {
-                ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-              }
+              ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+              ifr.removeAttribute('allowfullscreen');
             }
           } catch (_) {}
+          stabilizeFullscreenViewport();
           if (state.pendingVideoLoad) {
             const fn = state.pendingVideoLoad;
             state.pendingVideoLoad = null;
@@ -2293,12 +2328,15 @@
           forceDisableYouTubeCaptions();
         },
         onStateChange: (ev) => {
+          stabilizeFullscreenViewport();
           if (
             ev.data === window.YT.PlayerState.PLAYING ||
             ev.data === window.YT.PlayerState.BUFFERING ||
             ev.data === window.YT.PlayerState.CUED
           ) {
             forceDisableYouTubeCaptions();
+            setTimeout(stabilizeFullscreenViewport, 180);
+            setTimeout(stabilizeFullscreenViewport, 500);
           }
 
           const step = state.steps[state.currentIndex];
@@ -2337,6 +2375,7 @@
   };
 
   function syncYouTubeForStep(step, autoPlayNow) {
+    stabilizeFullscreenViewport();
     clearInterval(state.demoLoopHandle);
     clearInterval(state.videoMonitorHandle);
     el.ytUnblockBtn.classList.add('hidden');
@@ -2643,9 +2682,12 @@
     });
     requestAnimationFrame(() => {
       const act = el.daySwitcher.querySelector('.day-pill.active');
-      if (act && typeof act.scrollIntoView === 'function') {
-        act.scrollIntoView({ block: 'nearest', inline: 'center' });
+      const navBar = el.daySwitcher.parentElement;
+      if (act && navBar) {
+        const targetLeft = act.offsetLeft - (navBar.clientWidth - act.clientWidth) / 2;
+        navBar.scrollLeft = Math.max(0, targetLeft);
       }
+      stabilizeFullscreenViewport();
     });
   }
 
@@ -5268,10 +5310,31 @@
       }
     }, 180000);
 
+    const onFullscreenTransition = () => {
+      stabilizeFullscreenViewport();
+      setTimeout(stabilizeFullscreenViewport, 120);
+      setTimeout(stabilizeFullscreenViewport, 400);
+    };
+    document.addEventListener('fullscreenchange', onFullscreenTransition);
+    document.addEventListener('webkitfullscreenchange', onFullscreenTransition);
+    window.addEventListener('resize', stabilizeFullscreenViewport);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(stabilizeFullscreenViewport, 100);
+      setTimeout(stabilizeFullscreenViewport, 350);
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(stabilizeFullscreenViewport, 80);
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', stabilizeFullscreenViewport);
+      window.visualViewport.addEventListener('scroll', stabilizeFullscreenViewport);
+    }
+
     document.querySelectorAll('.close-modal-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = document.getElementById(btn.dataset.close);
         if (target) target.classList.add('hidden');
+        stabilizeFullscreenViewport();
         setTimeout(applyPendingUpdateIfIdle, 200);
       });
     });
@@ -5280,6 +5343,7 @@
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
           backdrop.classList.add('hidden');
+          stabilizeFullscreenViewport();
           setTimeout(applyPendingUpdateIfIdle, 200);
         }
       });
@@ -5364,6 +5428,7 @@
     if (el.appVersionBadge) {
       el.appVersionBadge.textContent = `v${APP_VERSION} (自動更新ON)`;
     }
+    stabilizeFullscreenViewport();
     updateVoiceBtnUI();
     updateSyncUI();
     updateStreakBadge();
