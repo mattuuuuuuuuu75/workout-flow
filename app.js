@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.9.3 — YouTube切替時の全画面下ずれ完全封殺＆開始後の右ペイン1画面収容（スクロールゼロ化）
+// 筋トレNOW スタジオ v4.9.4 — 石井亜美180°横開脚ストレッチ（1番ガニ股30秒〜全14種目フル構成・挨拶/末尾カット）
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.9.3';
-  const APP_BUILD_ID = '20261231-v493';
+  const APP_VERSION = '4.9.4';
+  const APP_BUILD_ID = '20261231-v494';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
