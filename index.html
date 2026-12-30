@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>筋トレNOW スタジオ｜自宅IROTEC ＆ 出張ホテル対応</title>
   <link rel="icon" type="image/png" href="./images/shoko_avatar.png" />
-  <link rel="manifest" href="./manifest.json?v=4.8.3" />
-  <link rel="stylesheet" href="./styles.css?v=4.8.3" />
+  <link rel="manifest" href="./manifest.json?v=4.9.0" />
+  <link rel="stylesheet" href="./styles.css?v=4.9.0" />
 </head>
 <body data-phase="IDLE">
   <!-- 自動アップデート＆朝一リフレッシュ通知トースト -->
@@ -106,9 +106,14 @@
             <span class="day-tag" id="dayTag">🏠 自宅｜月曜・胸</span>
             <h1 class="workout-main-title" id="workoutMainTitle">チェストプレス（横グリップ）</h1>
           </div>
-          <button class="demo-pip-btn" id="toggleDemoPipBtn" title="IROTEC 150V2 実演動画を小窓表示">
-            🎥 マシン実演小窓
-          </button>
+          <div class="coach-top-actions">
+            <button type="button" class="addon-trigger-btn" id="openAddonModalBtn" title="飛ばした部位の筋トレを追加合体・カスタム編成">
+              ➕ 部位合体
+            </button>
+            <button class="demo-pip-btn" id="toggleDemoPipBtn" title="IROTEC 150V2 実演動画を小窓表示">
+              🎥 マシン実演小窓
+            </button>
+          </div>
         </div>
 
         <!-- 中段主役：純白背景シームレス大型フォーム図解イラスト ＆ 器具バッジ -->
@@ -174,6 +179,12 @@
           <span class="mc-msg" id="mcMessage">通常40分編成で着実に積み上げましょう！</span>
           <button type="button" class="mc-action-btn hidden" id="mcActionBtn">⚡ 時短20mへ切替</button>
         </div>
+      </div>
+
+      <!-- 💡 今週の未実施筋トレ部位お知らせ ＆ 合体編成ステータスミニバー -->
+      <div class="weekly-missed-bar hidden" id="weeklyMissedBar">
+        <span class="wmb-text" id="wmbText">💡 今週未実施：胸</span>
+        <button type="button" class="wmb-btn" id="wmbOpenBtn">＋今日に合体</button>
       </div>
 
       <!-- ① 建設NOWニュース右カラム風：濃紺コールアウト枠 (#152232) ＋ 白内枠タイマー -->
@@ -275,6 +286,31 @@
           </p>
         </div>
 
+        <!-- 🤸 股割り直後の「開脚マックス到達チェック」専用その場ワンタップ記録パネル -->
+        <div class="inline-split-box hidden" id="inlineSplitCheckBox">
+          <div class="widget-heading-row">
+            <span class="widget-heading-title">🤸 今日の開脚到達レベル（1タップ記録）</span>
+            <span class="isb-status" id="inlineSplitStatus">未記録</span>
+          </div>
+          <div class="inline-split-lv-grid" id="inlineSplitLevelBtns">
+            <button type="button" data-level="1">🌱 Lv.1 骨盤立て</button>
+            <button type="button" data-level="2">🖐️ Lv.2 指先</button>
+            <button type="button" data-level="3">✋ Lv.3 手のひら</button>
+            <button type="button" data-level="4">💪 Lv.4 肘つき</button>
+            <button type="button" data-level="5">🔥 Lv.5 胸ベター</button>
+            <button type="button" data-level="6">🌟 Lv.6 160°ベター</button>
+            <button type="button" data-level="7" class="lv7-span">👑 Lv.7 180°横一文字・完全股割り！</button>
+          </div>
+          <div class="inline-split-chips" id="inlineSplitChips">
+            <button type="button" class="split-chip" data-memo="開脚140°突破">📐140°</button>
+            <button type="button" class="split-chip" data-memo="開脚150°突破">📐150°</button>
+            <button type="button" class="split-chip" data-memo="開脚160°突破">📐160°</button>
+            <button type="button" class="split-chip" data-memo="開脚170°突破">📐170°</button>
+            <button type="button" class="split-chip" data-memo="開脚180°横一文字">👑180°</button>
+            <button type="button" class="split-chip" data-memo="胸が床に接近">📏胸接近</button>
+          </div>
+        </div>
+
         <!-- 動画ステップ用コントロール -->
         <div class="video-context-box hidden" id="videoContextBox">
           <div class="widget-heading-row">
@@ -329,13 +365,13 @@
     </div>
   </div>
 
-  <!-- ==================== モーダル2：日替わり股割り ＆ 仕上げ5分瞑想プール ==================== -->
+  <!-- ==================== モーダル2：マイ定番股割りストレッチ ＆ 仕上げ5分瞑想プール ==================== -->
   <div class="modal-backdrop hidden" id="poolModal">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3>🎬 日替わり股割りストレッチ ＆ 仕上げ5分瞑想プール</h3>
-          <p class="modal-sub">毎日自動でローテーション選出されます。お好みの動画をワンタップで固定・切替できます。</p>
+          <h3>🎬 厳選股割りストレッチ（定番固定） ＆ 仕上げ5分瞑想プール</h3>
+          <p class="modal-sub">股割り動画は勝手に日替わりせず「選んだ1本」が毎日固定されます（気分転換したい時はいつでも切替OK）。</p>
         </div>
         <button class="close-modal-btn" data-close="poolModal">✕</button>
       </div>
@@ -346,7 +382,7 @@
         </div>
 
         <div class="pool-section-block">
-          <h4 class="pool-section-heading">🤸 股割りストレッチ日替わりプール</h4>
+          <h4 class="pool-section-heading">🤸 しっかり効く女性講師・短時間開脚プール（選んだ動画がマイ定番に固定）</h4>
           <div class="pool-grid" id="stretchPoolGrid"></div>
         </div>
 
@@ -414,21 +450,25 @@
         </div>
 
         <div class="split-tracker-box">
-          <h4>🤸 今日の「股割り・開脚前屈」到達レベル ＆ 柔軟メモ</h4>
+          <h4>🤸 今日の「股割り・開脚前屈」到達レベル（Lv.1〜Lv.7） ＆ 角度メモ</h4>
           <div class="split-level-btns" id="splitLevelBtns">
-            <button type="button" data-level="1">🌱 Lv.1 硬め・骨盤立て練習中</button>
+            <button type="button" data-level="1">🌱 Lv.1 硬め・骨盤立て</button>
             <button type="button" data-level="2">🖐️ Lv.2 前屈で指先が床につく</button>
             <button type="button" data-level="3">✋ Lv.3 手のひらが床につく</button>
             <button type="button" data-level="4">💪 Lv.4 肘が床についた！</button>
-            <button type="button" data-level="5">🔥 Lv.5 胸・おでこペター達成！</button>
+            <button type="button" data-level="5">🔥 Lv.5 胸・おでこベター達成！</button>
+            <button type="button" data-level="6">🌟 Lv.6 大開脚（160°〜）ベター！</button>
+            <button type="button" data-level="7">👑 Lv.7 180°横一文字・完全股割り！</button>
           </div>
           <div class="split-detail-row">
             <div class="split-quick-chips" id="splitQuickChips">
-              <button type="button" class="split-chip" data-memo="床まで拳2個">✊ 床まで拳2個</button>
-              <button type="button" class="split-chip" data-memo="床まで拳1個">✊ 床まで拳1個</button>
-              <button type="button" class="split-chip" data-memo="肘が床に接近">📏 肘が床に接近</button>
-              <button type="button" class="split-chip" data-memo="開脚120°突破">📐 開脚120°突破</button>
               <button type="button" class="split-chip" data-memo="開脚140°突破">📐 開脚140°突破</button>
+              <button type="button" class="split-chip" data-memo="開脚150°突破">📐 開脚150°突破</button>
+              <button type="button" class="split-chip" data-memo="開脚160°突破">📐 開脚160°突破</button>
+              <button type="button" class="split-chip" data-memo="開脚170°突破">📐 開脚170°突破</button>
+              <button type="button" class="split-chip" data-memo="開脚180°横一文字">👑 開脚180°横一文字</button>
+              <button type="button" class="split-chip" data-memo="肘が床に接近">📏 肘が床に接近</button>
+              <button type="button" class="split-chip" data-memo="胸が床に接近">📏 胸が床に接近</button>
               <button type="button" class="split-chip" data-memo="股関節の詰まり軽減">✨ 詰まり軽減</button>
             </div>
             <form class="split-memo-form" id="splitMemoForm">
@@ -455,7 +495,7 @@
       <div class="modal-body">
         <div class="health-summary-box">
           <div class="sync-summary-header">
-            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.8.3 (自動更新ON)</small></h4>
+            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.9.0 (自動更新ON)</small></h4>
             <span class="sync-pill-badge" id="syncModalBadge">未連携</span>
           </div>
           <p class="sync-feedback-msg" id="syncModalDetail">
@@ -482,8 +522,79 @@
     </div>
   </div>
 
-  <script src="./data.js?v=4.8.3"></script>
-  <script src="./audio_manifest.js?v=4.8.3"></script>
-  <script src="./app.js?v=4.8.3"></script>
+  <!-- ==================== モーダル5：➕ 部位合体（飛ばした部位のリカバリー組み合わせ ＆ 種目カスタム） ==================== -->
+  <div class="modal-backdrop hidden" id="addonModal">
+    <div class="modal-sheet addon-modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="addonModalTitle">➕ 部位合体 ＆ 週1ノルマ回収メニュー編成</h3>
+          <p class="modal-sub">ウォームアップ・有酸素・股割り・5分瞑想の重複を省き、筋トレ効率の黄金順（大筋群→小筋群）で1本に合体します</p>
+        </div>
+        <button class="close-modal-btn" data-close="addonModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- ① 今週（月〜日）の部位別消化ステータス＆ワンタップ追加 -->
+        <div class="addon-section-box">
+          <div class="addon-sec-head">
+            <h4>📅 今週（月〜日）の筋トレ部位ステータス <small>（タップで今日のメニューに追加 ON/OFF）</small></h4>
+          </div>
+          <div class="addon-weekly-grid" id="addonWeeklyGrid"></div>
+        </div>
+
+        <!-- ② 追加時のセット数（ボリューム）選択 -->
+        <div class="addon-section-box">
+          <div class="addon-sec-head">
+            <h4>⏱️ 合体時のボリューム（セット数・所要時間バランス）</h4>
+          </div>
+          <div class="addon-vol-grid" id="addonVolumeBtns">
+            <button type="button" class="addon-vol-btn active" data-vol="addon2">
+              <strong>⚡ 追加部位を2Set</strong>
+              <span>＋約8分／週1刺激を効率確保</span>
+            </button>
+            <button type="button" class="addon-vol-btn" data-vol="both2">
+              <strong>⚖️ 両方とも2Set圧縮</strong>
+              <span>いつもの約40分枠にピタッと収める</span>
+            </button>
+            <button type="button" class="addon-vol-btn" data-vol="full">
+              <strong>💪 フルセット追加</strong>
+              <span>＋約16分／時間がある日・水土日にしっかり回収</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ③ プラスアルファ機能：種目単位の個別ON/OFF調整 -->
+        <details class="addon-ex-details" id="addonExDetails">
+          <summary>🔽 種目を1つずつ個別に選ぶ・絞る（プラスアルファ調整）</summary>
+          <p class="addon-ex-help">デフォルトは選択部位の3種目すべてがONです。特定種目だけ追加・除外したい場合にチェックを調整できます。</p>
+          <div class="addon-ex-groups" id="addonExGroups"></div>
+        </details>
+
+        <!-- ④ 筋トレ効率順プレビュー ＆ 適用アクション -->
+        <div class="addon-preview-box">
+          <div class="addon-preview-top">
+            <div>
+              <div class="addon-preview-label">📋 自動最適化された進行順（大筋群優先：胸 → 背中 → 肩 → 腕・腹）</div>
+              <div class="addon-preview-flow" id="addonOrderPreview">--</div>
+            </div>
+            <button type="button" class="secondary-action-btn hidden" id="addonSwapOrderBtn">
+              ⇅ 筋トレ順を入替
+            </button>
+          </div>
+          <div class="addon-footer-actions">
+            <button type="button" class="secondary-action-btn" id="addonResetBtn">
+              ↺ 合体解除（通常メニューに戻す）
+            </button>
+            <button type="button" class="quick-rec-btn primary" id="addonApplyBtn">
+              ✅ この編成でメニューを組む
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=4.9.0"></script>
+  <script src="./audio_manifest.js?v=4.9.0"></script>
+  <script src="./app.js?v=4.9.0"></script>
 </body>
 </html>

@@ -577,6 +577,33 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.coach-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.addon-trigger-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: rgba(234, 88, 12, 0.22);
+  border: 1px solid rgba(251, 146, 60, 0.7);
+  color: #fff7ed;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.addon-trigger-btn:hover {
+  background: rgba(234, 88, 12, 0.4);
+}
+.addon-trigger-btn.active {
+  background: var(--brand-orange);
+  border-color: #fed7aa;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.3);
+}
 .demo-pip-btn {
   padding: 5px 10px;
   border-radius: 5px;
@@ -1797,6 +1824,327 @@ body[data-phase="WORK"] .visual-guide-frame {
   background: linear-gradient(135deg, #dc2626, #ea580c);
 }
 
+/* 💡 今週の未実施部位お知らせ ＆ 合体ステータスミニバー */
+.weekly-missed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 5px solid #f59e0b;
+  flex-shrink: 0;
+}
+.weekly-missed-bar.mode-active-merge {
+  background: #fff7ed;
+  border-color: #fdba74;
+  border-left-color: var(--brand-orange);
+}
+.wmb-text {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #92400e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.weekly-missed-bar.mode-active-merge .wmb-text {
+  color: #9a3412;
+}
+.wmb-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+.wmb-btn:hover {
+  opacity: 0.9;
+}
+
+/* 🤸 開脚確認ステップ専用：右パネルその場ワンタップ記録UI */
+.inline-split-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.isb-status {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+.isb-status.saved {
+  background: #dcfce7;
+  color: #166534;
+}
+.inline-split-lv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.inline-split-lv-grid button {
+  padding: 6px 7px;
+  border-radius: 7px;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.12s ease;
+}
+.inline-split-lv-grid button.lv7-span {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.inline-split-lv-grid button:hover,
+.inline-split-lv-grid button.saved {
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #ffffff;
+}
+.inline-split-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.inline-split-chips .split-chip {
+  padding: 4px 7px;
+  font-size: 0.68rem;
+}
+
+/* ➕ 部位合体ポップアップ専用スタイル */
+.addon-modal-sheet {
+  max-width: 740px;
+}
+.addon-section-box {
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: 9px;
+  padding: 11px 13px;
+}
+.addon-sec-head h4 {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.addon-sec-head h4 small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.addon-weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.addon-part-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--border-card);
+  text-align: left;
+  transition: all 0.14s ease;
+}
+.addon-part-card:hover:not(.is-base) {
+  border-color: #fdba74;
+}
+.addon-part-card.is-base {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  cursor: default;
+}
+.addon-part-card.is-selected {
+  background: #fff7ed;
+  border-color: var(--brand-orange);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.16);
+}
+.apc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 4px;
+}
+.apc-name {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+.apc-check {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+}
+.addon-part-card.is-base .apc-check {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.addon-part-card.is-selected .apc-check {
+  background: var(--brand-orange);
+  color: #ffffff;
+}
+.apc-status {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+.apc-status.missed {
+  color: #b45309;
+}
+.apc-status.done {
+  color: #15803d;
+}
+
+.addon-vol-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.addon-vol-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--border-card);
+  text-align: left;
+  transition: all 0.14s ease;
+}
+.addon-vol-btn strong {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+.addon-vol-btn span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+.addon-vol-btn.active {
+  background: #fff7ed;
+  border-color: var(--brand-orange);
+}
+.addon-vol-btn.active strong {
+  color: #c2410c;
+}
+
+.addon-ex-details {
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: 9px;
+  padding: 9px 12px;
+}
+.addon-ex-details summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  list-style: none;
+}
+.addon-ex-details summary::-webkit-details-marker {
+  display: none;
+}
+.addon-ex-help {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.addon-ex-groups {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.addon-ex-group {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-card);
+}
+.addon-ex-group-title {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+.addon-ex-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 3px 0;
+  cursor: pointer;
+}
+.addon-ex-item input[type="checkbox"] {
+  accent-color: var(--brand-orange);
+  width: 15px;
+  height: 15px;
+}
+
+.addon-preview-box {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid var(--brand-orange);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.addon-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.addon-preview-label {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+.addon-preview-flow {
+  margin-top: 2px;
+  font-size: 0.79rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.addon-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 /* 🌅 朝一 Pixel Watch 睡眠・HRV コンディションバー */
 .morning-cond-bar {
   background: #eff6ff;
@@ -2206,7 +2554,8 @@ body[data-phase="WORK"] .visual-guide-frame {
     gap: 9px 10px;
     overflow-y: auto;
   }
-  #morningConditionBar {
+  #morningConditionBar,
+  #weeklyMissedBar {
     grid-column: 1 / -1;
   }
   #timerCard,
@@ -2549,7 +2898,8 @@ body[data-phase="WORK"] .visual-guide-frame {
   .workout-main-title {
     font-size: 0.88rem;
   }
-  .demo-pip-btn {
+  .demo-pip-btn,
+  .addon-trigger-btn {
     font-size: 0.67rem;
     padding: 4px 7px;
   }
@@ -2662,7 +3012,8 @@ body[data-phase="WORK"] .visual-guide-frame {
     overflow: visible;
     gap: 8px;
   }
-  #morningConditionBar {
+  #morningConditionBar,
+  #weeklyMissedBar {
     order: 1;
   }
   #timerCard {
@@ -2730,8 +3081,13 @@ body[data-phase="WORK"] .visual-guide-frame {
   .health-metrics-row {
     grid-template-columns: repeat(2, 1fr);
   }
-  .swe-sets-grid {
+  .swe-sets-grid,
+  .addon-vol-grid,
+  .addon-ex-groups {
     grid-template-columns: 1fr;
+  }
+  .addon-weekly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .quick-rec-btn {
     min-width: 100%;

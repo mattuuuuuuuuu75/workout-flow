@@ -1,5 +1,5 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.8.0 - 週間燃焼強化・膝保護下半身トレ・土日継続最適化・燃焼時短モード対応
+// 筋トレNOW スタジオ v4.9.0 - 部位合体編成・60秒部位別ケア・厳選開脚2本固定・開脚確認タイム＆Lv.7対応
 // ============================================================================
 
 window.WORKOUT_DATA = {
@@ -9,82 +9,32 @@ window.WORKOUT_DATA = {
   "maxPlates": 15,
   "stretchPool": [
     {
-      "id": "split_road_1",
-      "category": "開脚王道・総合",
-      "badge": "開脚A：総合アプローチ",
-      "title": "オガトレ｜2週間で開脚ベターっになるストレッチ",
-      "channel": "オガトレ",
-      "videoId": "Re5FPU5_37g",
-      "startSeconds": 10,
-      "durationSeconds": 823,
-      "focus": "内転筋・裏もも・股関節をバランスよく開き、骨盤を立てて前屈する王道ルーティンです。",
-      "endSeconds": 833,
-      "shortEndSeconds": 407
+      "id": "split_ami_180",
+      "category": "180°横開脚・ガチ深掘りコア（初期定番）",
+      "badge": "定番①：180°横開脚コア（5分40秒）",
+      "title": "石井亜美｜ベターッと180°横開脚ストレッチ（後半ガチ開脚コア凝縮）",
+      "channel": "石井亜美AmiIshii",
+      "videoId": "HeTB6P4Rxt0",
+      "startSeconds": 267,
+      "durationSeconds": 340,
+      "focus": "お尻裏・足裏合わせ・片足開脚・カエル足45秒から1分開脚前屈＆180°追い込みまで、一番深く効く5分40秒のコアコンボです。",
+      "speech": "ここからは5分40秒の股割りストレッチです！内ももとカエル足から180度開脚まで、深い呼吸でしっかり効かせていきましょうね。",
+      "endSeconds": 607,
+      "shortEndSeconds": 607
     },
     {
-      "id": "split_road_2",
-      "category": "股関節・腸腰筋",
-      "badge": "開脚B：超硬い股関節ほぐし",
-      "title": "オガトレ｜股関節が『超』硬い人向け！体が柔らかくなるストレッチ",
-      "channel": "オガトレ",
-      "videoId": "0jhnX8BPzes",
-      "startSeconds": 14,
-      "durationSeconds": 677,
-      "focus": "股関節の詰まりを全方位から解消し、膝関節への普段のねじれストレスも軽減します。",
-      "endSeconds": 691,
-      "shortEndSeconds": 373
-    },
-    {
-      "id": "split_road_3",
-      "category": "お尻深層・梨状筋",
-      "badge": "開脚C：お尻深層リリース",
-      "title": "GronG 前田｜お尻・股関節が硬い人向け深層ストレッチ",
-      "channel": "前田のまいにちセルフケア (GronG)",
-      "videoId": "KKLblqmPbKA",
-      "startSeconds": 5,
-      "durationSeconds": 433,
-      "focus": "開脚で足が開かない隠れ原因「お尻の深層筋」をほぐし、膝のお皿の引っ張りも緩めます。",
-      "endSeconds": 438,
-      "shortEndSeconds": 350
-    },
-    {
-      "id": "split_road_4",
-      "category": "内もも・カエル足",
-      "badge": "開脚D：2週間ベターっと開脚ヨガ",
-      "title": "B-Flow｜【毎日10分】2週間でベターっと開脚できる魔法のストレッチ #510",
-      "channel": "B-Flow (Mariko)",
-      "videoId": "hS_BRoS5euw",
-      "startSeconds": 90,
-      "durationSeconds": 648,
-      "focus": "マットやベッドの上でカエル足・内もも伸ばしを呼吸に合わせてキープします。",
-      "endSeconds": 738,
-      "shortEndSeconds": 346
-    },
-    {
-      "id": "split_road_5",
-      "category": "裏もも・全身連動",
-      "badge": "開脚E：裏もも＆全身柔軟",
-      "title": "走りの学校｜【10分間】運動が苦手でも一緒にできる全身＆裏ももストレッチ",
-      "channel": "走りの学校",
-      "videoId": "nqeuZ7-pMZU",
-      "startSeconds": 20,
-      "durationSeconds": 631,
-      "focus": "肩甲骨から股関節・ハムストリングスまで全身連動で伸ばします（片足バランスは壁添え・座位アレンジOK）。",
-      "endSeconds": 651,
-      "shortEndSeconds": 385
-    },
-    {
-      "id": "split_road_6",
-      "category": "内転筋・付け根集中",
-      "badge": "開脚F：内もも＆付け根集中",
-      "title": "Marina Takewaki｜【6分集中】足の付け根＆内ももストレッチ",
-      "channel": "Marina Takewaki",
-      "videoId": "w1xZucczKrE",
-      "startSeconds": 13,
-      "durationSeconds": 369,
-      "focus": "足の付け根と内転筋をテンポよく緩めるショート集中プログラムです。",
-      "endSeconds": 382,
-      "shortEndSeconds": 382
+      "id": "split_bikin_by360",
+      "category": "解剖学リリース・PNF開脚ベター",
+      "badge": "定番②：美筋ヨガ開脚ベター（6分47秒）",
+      "title": "美筋ヨガ 廣田なお｜誰でもベターっと開脚 感動ストレッチ BY360",
+      "channel": "美筋ヨガチャンネル",
+      "videoId": "vSebUNgXoMQ",
+      "startSeconds": 76,
+      "durationSeconds": 407,
+      "focus": "お尻深層・四つん這い内もも・カエル足から、脳のロックを外す膝と肘の押し合い（PNF収縮）まで1本で完結します。",
+      "speech": "ここからは美筋ヨガの股割りストレッチです！お尻と内ももをほぐして股関節のロックを外し、気持ちよく開脚を深めていきましょうね。",
+      "endSeconds": 483,
+      "shortEndSeconds": 483
     }
   ],
   "meditationPool": [
@@ -115,6 +65,262 @@ window.WORKOUT_DATA = {
       "endSeconds": 300
     }
   ],
+  "partCooldownStretches": {
+    "1": {
+      "partKey": 1,
+      "shortName": "胸",
+      "phase": "COOLDOWN: CHEST CARE",
+      "title": "🧘 胸トレ部位ケア｜壁・柱で大胸筋オープンストレッチ",
+      "image": "./images/exercises/cooldown_chest_open.jpg",
+      "pulley": "マシンの柱 または 壁・ドア枠",
+      "attachment": "左右入れ替え（巻き肩リセット）",
+      "switchHalfway": true,
+      "actionSteps": [
+        "① 柱や壁に片腕（肘〜手のひら）を当てる",
+        "② 上体をゆっくり反対へ開き大胸筋を伸ばす",
+        "③ 半分の合図で反対側の胸へ入れ替える"
+      ],
+      "setupNote": "パンプで縮こまった大胸筋を大きく開いて巻き肩を防ぎ、翌日の疲労抜けを早めます。",
+      "cues": [
+        "肩がすくまないよう胸を斜め上へ開く意識で深く息を吐きます"
+      ],
+      "speech": "股割りに入る前に、今日鍛えた胸の筋肉をほぐしておきましょう！柱や壁に片手をついて、縮んだ大胸筋を気持ちよく開いていきます。半分の合図で左右を入れ替えますよ。"
+    },
+    "2": {
+      "partKey": 2,
+      "shortName": "背中",
+      "phase": "COOLDOWN: BACK CARE",
+      "title": "🧘 背中トレ部位ケア｜チャイルドポーズ広背筋＆脇伸ばし",
+      "image": "./images/exercises/cooldown_back_child.jpg",
+      "pulley": "ヨガマット（またはベッド上）",
+      "attachment": "両手前伸ばし（広背筋リリース）",
+      "switchHalfway": false,
+      "actionSteps": [
+        "① マットで四つん這いから両手を遠く前へつく",
+        "② お尻を後ろへ引き脇の下〜広背筋を伸ばす",
+        "③ 深い呼吸で背中の張りをじんわり緩める"
+      ],
+      "setupNote": "プル系種目で収縮した広背筋と肩甲骨まわりを長く伸ばし、背中の血流を一気に巡らせます。",
+      "cues": [
+        "膝は無理に深く曲げず、手を遠くに置いてお尻を引く意識だけで十分伸びます"
+      ],
+      "speech": "股割りに入る前に、今日しっかり引いた背中の筋肉をケアしましょう！マットに両手を遠く前へついてお尻を後ろへ引き、脇の下から広背筋をじんわり伸ばしていきますよ。"
+    },
+    "4": {
+      "partKey": 4,
+      "shortName": "肩",
+      "phase": "COOLDOWN: SHOULDER CARE",
+      "title": "🧘 肩トレ部位ケア｜クロスボディ三角筋＆肩甲骨ほぐし",
+      "image": "./images/exercises/cooldown_shoulder_cross.jpg",
+      "pulley": "立位 または マット座位",
+      "attachment": "左右入れ替え（肩の詰まり解消）",
+      "switchHalfway": true,
+      "actionSteps": [
+        "① 片腕を胸の前に真っすぐ横へ伸ばす",
+        "② 反対の腕で手前に抱え寄せ肩の後ろを伸ばす",
+        "③ 半分の合図で反対の肩へ入れ替える"
+      ],
+      "setupNote": "熱くなった三角筋と肩甲骨まわりを優しく伸ばし、肩関節の詰まりをリセットします。",
+      "cues": [
+        "伸ばしている側の肩が上がらないよう、ストンと下げて抱えます"
+      ],
+      "speech": "股割りに入る前に、今日鍛えた肩まわりをストレッチしましょう！片腕を胸の前にクロスして抱え、肩の後ろから肩甲骨をゆっくり伸ばします。半分の合図で反対側に替えますよ。"
+    },
+    "5": {
+      "partKey": 5,
+      "shortName": "腕・腹",
+      "phase": "COOLDOWN: ARMS & ABS CARE",
+      "title": "🧘 腕・腹部位ケア｜二の腕オーバーヘッド＆お腹リリース",
+      "image": "./images/exercises/cooldown_arms_abs.jpg",
+      "pulley": "ヨガマット座位",
+      "attachment": "左右入れ替え＋胸を開き腹筋伸ばし",
+      "switchHalfway": true,
+      "actionSteps": [
+        "① 頭の後ろで片肘を優しく引き二の腕を伸ばす",
+        "② 半分の合図で反対の腕へ入れ替える",
+        "③ 背筋をスッと伸ばして縮めた腹筋も開放する"
+      ],
+      "setupNote": "パンパンに張った腕と縮めた腹筋を心地よくリリースしてから股割りへ繋げます。",
+      "cues": [
+        "呼吸を止めず、吐く息ごとに腕とお腹の緊張をほどきます"
+      ],
+      "speech": "股割りに入る前に、パンプした腕とお腹を伸ばしておきましょう！頭の後ろで片方の肘を優しく引いて二の腕を伸ばし、半分の合図で反対側に入れ替えますよ。"
+    }
+  },
+  "partTransitionMeta": {
+    "home": {
+      "1": {
+        "title": "続いて【胸トレ】パートへ！チェストアーム＆ピンをセット",
+        "image": "./images/exercises/irotec_chest_wide.jpg",
+        "durationSeconds": 40,
+        "pulley": "チェストアーム",
+        "attachment": "水平（横）グリップ確認",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② チェストアームとピン位置をセット",
+          "③ 肩甲骨を寄せて胸トレ開始へ"
+        ],
+        "setupNote": "ここからは大胸筋パートです！チェストアームのピン位置を確認してシートに座りましょう。",
+        "cues": ["大筋群の胸からフレッシュに押し切ります"],
+        "speech": "ここからは胸のトレーニングパートに入ります！チェストアームとピン位置をセットして、大胸筋をしっかり効かせていきましょう！"
+      },
+      "2": {
+        "title": "続いて【背中トレ】パートへ！上プーリーをセット",
+        "image": "./images/exercises/irotec_lat_pulldown.jpg",
+        "durationSeconds": 40,
+        "pulley": "上プーリー",
+        "attachment": "標準ラットバー / ダブルD確認",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② 上プーリーのアタッチメントとピンを確認",
+          "③ 胸を張って背中パート開始へ"
+        ],
+        "setupNote": "続いて背中（広背筋）パートへ切り替えます！上プーリーとピン枚数をセットしましょう。",
+        "cues": ["胸の次は拮抗筋の背中！腕の力ではなく肩甲骨から引きます"],
+        "speech": "続いて背中のトレーニングパートへ切り替えましょう！上プーリーのアタッチメントとピンをセットして、広背筋を大きく動かしていきますよ！"
+      },
+      "4": {
+        "title": "続いて【肩・美姿勢】パートへ！上プーリー【ロープ】装着",
+        "image": "./images/exercises/irotec_face_pull.jpg",
+        "durationSeconds": 40,
+        "pulley": "上プーリー",
+        "attachment": "Yes4All トライセプスロープ",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② 上プーリーにトライセプスロープを装着",
+          "③ ピン枚数を肩用にセット"
+        ],
+        "setupNote": "大筋群の後は肩・美姿勢パートです！上プーリーにロープを装着しましょう。",
+        "cues": ["丁寧なコントロールで三角筋を仕上げます"],
+        "speech": "続いて肩と美姿勢のパートに入ります！上プーリーにトライセプスロープを装着して、ピンをセットしてくださいね！"
+      },
+      "5": {
+        "title": "続いて【腕・加重腹筋】パートへ！上プーリー【ロープ】装着",
+        "image": "./images/exercises/irotec_rope_pushdown.jpg",
+        "durationSeconds": 40,
+        "pulley": "上プーリー",
+        "attachment": "Yes4All トライセプスロープ",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② 上プーリーにロープを装着",
+          "③ 腕＆加重腹筋の仕上げパンプへ"
+        ],
+        "setupNote": "筋トレのラストは腕と加重腹筋パートです！上プーリーにロープをセットしましょう。",
+        "cues": ["肘を固定して最後まで気持ちよくパンプさせます"],
+        "speech": "続いて腕と加重腹筋のパートに入ります！上プーリーにロープをセットして、気持ちよくパンプさせていきましょう！"
+      },
+      "toMat": {
+        "title": "追加筋トレ完走！ヨガマットへ移動してメイン動画パートへ",
+        "image": "./images/exercises/transition_mat_water.jpg",
+        "durationSeconds": 35,
+        "pulley": "ヨガマットへ移動",
+        "attachment": "水分補給 ＋ マット準備",
+        "actionSteps": [
+          "① お水をしっかり飲む",
+          "② マシンからヨガマットへ移動",
+          "③ 筋トレ後の代謝MAX状態で動画パートへ！"
+        ],
+        "setupNote": "先に筋トレを入れたことで成長ホルモンが分泌され、ここからの燃焼効率が最大化しています！",
+        "cues": ["ここからはマット上で連続再生で進みます"],
+        "speech": "追加の筋トレパート完走、ナイスファイトです！お水を飲んだらヨガマットへ移動して、ここからの燃焼パートに入りましょう！"
+      }
+    },
+    "hotel": {
+      "1": {
+        "title": "続いて【ホテル胸トレ】パートへ！ベッド端スタンバイ",
+        "image": "./images/exercises/hotel_incline_pushup.jpg",
+        "durationSeconds": 30,
+        "pulley": "ホテルベッドの縁",
+        "attachment": "器具なし（ベッド端）",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② ベッドの端に手をつくスペースを確認",
+          "③ 大胸筋パートへスタート"
+        ],
+        "setupNote": "ここからはホテル胸トレパートです！ベッドの端にスタンバイしましょう。",
+        "cues": ["3秒かけて深く下ろすスロー負荷で効かせます"],
+        "speech": "ここからはホテル胸トレパートに入ります！ベッドの端に手をつく位置を確認して、大胸筋にしっかり効かせていきましょう！"
+      },
+      "2": {
+        "title": "続いて【ホテル背中トレ】パートへ！バスタオル準備",
+        "image": "./images/exercises/hotel_towel_pulldown.jpg",
+        "durationSeconds": 30,
+        "pulley": "ホテルベッド ＆ バスタオル",
+        "attachment": "バスタオル1枚",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② バスタオルを両手でピンと張る",
+          "③ 広背筋パートへスタート"
+        ],
+        "setupNote": "続いてホテル背中パートです！バスタオルを1枚手に持ちましょう。",
+        "cues": ["タオルを外へ引き裂く張力で背中に効かせます"],
+        "speech": "続いてホテル背中パートへ入ります！バスタオルを1枚手に持って、広背筋を熱く引き締めていきましょう！"
+      },
+      "4": {
+        "title": "続いて【ホテル肩トレ】パートへ！ベッド端＆タオル準備",
+        "image": "./images/exercises/hotel_pike_pushup.jpg",
+        "durationSeconds": 30,
+        "pulley": "ホテルベッド端 ＆ バスタオル",
+        "attachment": "器具なし",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② ベッド端とバスタオルを手元に用意",
+          "③ 肩・美姿勢パートへスタート"
+        ],
+        "setupNote": "続いてホテル肩トレパートへ切り替えます！",
+        "cues": ["首をすくめず肩の筋肉でコントロールします"],
+        "speech": "続いてホテル肩トレパートへ切り替えましょう！ベッドの端とバスタオルを使って、肩まわりを仕上げていきますよ！"
+      },
+      "5": {
+        "title": "続いて【ホテル腕・腹】パートへ！ベッド端ディップス準備",
+        "image": "./images/exercises/hotel_bed_dips.jpg",
+        "durationSeconds": 30,
+        "pulley": "ホテルベッド端 ＆ バスタオル",
+        "attachment": "器具なし",
+        "actionSteps": [
+          "① お水をひと口飲む",
+          "② ベッドの端に腰掛けて手をつく",
+          "③ 腕＆腹筋の仕上げパンプへ"
+        ],
+        "setupNote": "筋トレのラストはホテル腕＆腹筋パートです！",
+        "cues": ["反動ゼロで二の腕・力こぶ・腹筋を追い込みます"],
+        "speech": "続いてホテルの腕と腹筋パートに入ります！ベッドの端に腰掛けて、二の腕から気持ちよくパンプさせていきましょう！"
+      },
+      "toMat": {
+        "title": "追加筋トレ完走！ベッド・マットで動画パートへ",
+        "image": "./images/exercises/transition_mat_water.jpg",
+        "durationSeconds": 30,
+        "pulley": "ベッド上 または 床タオル",
+        "attachment": "水分補給",
+        "actionSteps": [
+          "① お水をしっかり飲む",
+          "② ベッドまたはマットへ移動",
+          "③ 燃焼＆ケア動画パートへ！"
+        ],
+        "setupNote": "筋トレで代謝が上がった状態で後半の動画パートへ入ります！",
+        "cues": ["足音ゼロのまま後半パートへ進みます"],
+        "speech": "追加の筋トレパート完走、ナイスファイトです！お水を飲んだらヨガマットへ移動して、ここからの燃焼パートに入りましょう！"
+      }
+    }
+  },
+  "splitMaxCheckStep": {
+    "phase": "SPLIT MAX CHECK",
+    "title": "🤸 開脚マックス到達チェック ＆ ワンタップ記録 → 瞑想へ",
+    "image": "./images/exercises/split_max_check.jpg",
+    "durationSeconds": 45,
+    "pulley": "ヨガマット（最大開脚テスト → 瞑想姿勢）",
+    "attachment": "右パネルでLv.1〜7 ＆ 角度を1タップ記録",
+    "actionSteps": [
+      "① 一番ほぐれた今、限界の角度まで開脚＆前屈！",
+      "② 肘・胸の深さと角度（140°〜180°）を確かめる",
+      "③ 右パネルで1タップ記録し、楽な姿勢で瞑想へ"
+    ],
+    "setupNote": "ストレッチ直後の一番柔らかいピーク状態で今日の最大開脚をテスト！右パネルで記録したら目を閉じて5分瞑想へ入ります。",
+    "cues": [
+      "記録が終わったら「⏭」で即瞑想へ進んでも、そのまま呼吸を整えてもOKです"
+    ],
+    "speech": "股割りストレッチお疲れ様でした！体が一番ほぐれている今、最後に限界まで開いて今日の開脚レベルと角度を確かめてみましょう！右のパネルで記録したら、楽な姿勢になって仕上げの瞑想に入りますよ。"
+  },
   "homePlans": {
     "0": {
       "dayKey": 0,
@@ -122,7 +328,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "軽燃焼・自律神経",
       "title": "SUNDAY LIGHT & RESET｜6分爽快ボクシング ＆ 寝たまま自律神経ヨガ",
       "subtitle": "日曜は23分で無理なく継続！軽めの6分ボクシングで血流を巡らせ、寝たまま10分ヨガと瞑想で翌週へ充電",
-      "defaultStretchId": "split_road_2",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -224,7 +430,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "胸 集中",
       "title": "CHEST DAY｜IROTEC 大胸筋フル稼働 ＆ 飛ばない全身燃焼",
       "subtitle": "ピン操作だけで大胸筋を追い込み、ノンジャンプ全身エアロビ有酸素と股割りへ流れる高燃焼40分",
-      "defaultStretchId": "split_road_1",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -459,7 +665,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "背中 集中",
       "title": "BACK DAY｜ダブルDハンドルで彫る逆三角形",
       "subtitle": "標準ラットバーとYes4AllダブルDハンドルをフル活用！背中の広がりと厚みを作る40分",
-      "defaultStretchId": "split_road_5",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
@@ -718,7 +924,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "有酸素・下半身",
       "title": "LOWER & CARDIO｜寝たままお尻・内もも強化 ＆ 飛ばない脂肪燃焼",
       "subtitle": "スクワットなし！寝たまま下半身に刺激を入れてから飛ばない有酸素で効率よく燃やす40分",
-      "defaultStretchId": "split_road_3",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -791,40 +997,25 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "有酸素完走！股割り＆付け根ストレッチへ",
+          "title": "有酸素完走！温まった体で股割りストレッチへ",
           "image": "./images/exercises/transition_split_prep.jpg",
-          "durationSeconds": 35,
+          "durationSeconds": 30,
           "pulley": "ヨガマット",
-          "attachment": "たっぷり柔軟タイム",
+          "attachment": "厳選開脚ストレッチ",
           "actionSteps": [
             "① 呼吸をゆっくり整える",
             "② ヨガマットに座る",
-            "③ お尻と内ももをたっぷり伸ばす"
+            "③ 集中開脚ストレッチへ"
           ],
-          "setupNote": "水曜日は後半たっぷり時間をかけて股関節とお尻・内ももを柔らかくします。",
+          "setupNote": "下半身トレと有酸素で全身の血流が最高の状態です！集中開脚ストレッチで可動域を広げます。",
           "cues": [
-            "全身の血流が最高の状態です"
+            "吐く息ごとに内ももの力を抜いていきます"
           ],
-          "speech": "有酸素パート完走、お疲れ様でした！体がしっかり温まっているので、ここからは時間をかけて股関節とお尻をじっくりほぐしていきましょうね。"
+          "speech": "有酸素パート完走、お疲れ様でした！体がしっかり温まっているので、ここからの股割りストレッチで股関節を気持ちよく広げていきましょうね。"
         },
         {
           "type": "daily_stretch",
           "phase": "PHASE 3: SPLIT STRETCH"
-        },
-        {
-          "type": "video",
-          "categoryType": "stretch_video",
-          "phase": "PHASE 3+: BONUS HIP CARE",
-          "badge": "仕上げ6分：足の付け根＆内もも",
-          "title": "【6分集中】内もも・足の付け根を引き締める簡単ストレッチ",
-          "channel": "Marina Takewaki",
-          "videoId": "w1xZucczKrE",
-          "startSeconds": 13,
-          "durationSeconds": 369,
-          "note": "仕上げに足の付け根までスッキリ伸ばして40分コース完了です！",
-          "speech": "仕上げの6分間は、足の付け根と内もものストレッチです。リラックスして最後まで気持ちよく伸ばしましょう！",
-          "endSeconds": 382,
-          "shortEndSeconds": 382
         },
         {
           "type": "transition",
@@ -857,7 +1048,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "肩・美姿勢",
       "title": "SHOULDER DAY｜Yes4All ロープで作る立体肩＆美姿勢",
       "subtitle": "トライセプスロープの真骨頂「フェイスプル」から始まり、肩の前後・側面を彫り込む40分",
-      "defaultStretchId": "split_road_2",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
@@ -1090,7 +1281,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "腕・加重腹筋",
       "title": "ARMS & ABS｜二頭・三頭パンプ ＆ 加重アブクランチ",
       "subtitle": "華金のご褒美パンプ！腕を太く引き締め、IROTEC専用アブ機能でお腹に重り負荷をかける40分",
-      "defaultStretchId": "split_road_4",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -1346,7 +1537,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "下半身・週末燃焼",
       "title": "LOWER BODY & BURN｜寝たまま美尻・内もも強化 ＆ 滝汗ボクシング有酸素",
       "subtitle": "スクワット・ジャンプなし！寝たまま下半身強化10分＋滝汗ボクシング11分＋股割り＋瞑想で達成感抜群の42分",
-      "defaultStretchId": "split_road_5",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
@@ -1473,7 +1664,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "胸(ホテル)",
       "title": "HOTEL CHEST｜ベッド端プッシュアップ ＆ 合掌スクイーズ",
       "subtitle": "出張先の狭い客室でも足音ゼロ・膝つきゼロ！ベッドの縁と自重アイソメトリックで大胸筋を追い込む40分",
-      "defaultStretchId": "split_road_1",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
@@ -1694,7 +1885,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "背中(ホテル)",
       "title": "HOTEL BACK｜バスタオル1枚で彫る広背筋＆姿勢ケア",
       "subtitle": "ホテル備え付けのバスタオルがケーブルマシンに化ける！引っ張り張力とアイソメトリックで背中を鍛える40分",
-      "defaultStretchId": "split_road_5",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -1938,7 +2129,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "有酸素(ホテル)",
       "title": "HOTEL LOWER & CARDIO｜ベッドで寝たまま美尻＆客室静音燃焼",
       "subtitle": "器具なし・足音ゼロ！ベッド上で寝たままお尻・内ももを鍛えてから飛ばない有酸素で汗をかく40分",
-      "defaultStretchId": "split_road_3",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {
@@ -2011,40 +2202,25 @@ window.WORKOUT_DATA = {
         {
           "type": "transition",
           "phase": "TRANSITION",
-          "title": "ベッドの上でたっぷり股割り＆お尻ケアへ",
+          "title": "ベッドの上で集中股割りストレッチへ",
           "image": "./images/exercises/transition_split_prep.jpg",
-          "durationSeconds": 35,
+          "durationSeconds": 30,
           "pulley": "ホテルベッド上",
-          "attachment": "ストレッチタイム",
+          "attachment": "厳選開脚ストレッチ",
           "actionSteps": [
             "① 呼吸を整える",
             "② ベッドの広い場所へ移動",
-            "③ お尻と内ももをほぐす"
+            "③ 集中開脚ストレッチ開始"
           ],
-          "setupNote": "後半はお尻深層と足の付け根までたっぷり伸ばして出張の疲労をリセットします。",
+          "setupNote": "温まった体で内ももと股関節を集中ストレッチして出張の疲労をリセットします。",
           "cues": [
             "呼吸を深めてリラックス"
           ],
-          "speech": "有酸素パートお疲れ様でした！ここからはベッドの上でゆったりと、股関節と足の付け根を伸ばしていきましょうね。"
+          "speech": "有酸素パートお疲れ様でした！ここからはベッドの上でゆったりと、股割りストレッチで股関節を伸ばしていきましょうね。"
         },
         {
           "type": "daily_stretch",
           "phase": "PHASE 3: SPLIT STRETCH"
-        },
-        {
-          "type": "video",
-          "categoryType": "stretch_video",
-          "phase": "PHASE 3+: BONUS HIP CARE",
-          "badge": "仕上げ6分：足の付け根＆内もも",
-          "title": "【6分集中】内もも・足の付け根を引き締める簡単ストレッチ",
-          "channel": "Marina Takewaki",
-          "videoId": "w1xZucczKrE",
-          "startSeconds": 13,
-          "durationSeconds": 369,
-          "note": "歩き疲れ・座り疲れの股関節がスッキリ軽くなります！",
-          "speech": "仕上げの6分間は足の付け根のストレッチです。最後まで気持ちよく伸ばしていきましょう！",
-          "endSeconds": 382,
-          "shortEndSeconds": 382
         },
         {
           "type": "transition",
@@ -2077,7 +2253,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "肩(ホテル)",
       "title": "HOTEL SHOULDERS｜ベッド端パイクプレス ＆ タオルサイドレイズ",
       "subtitle": "ダンベル無しでも肩が丸く熱くなる！ベッド端パイク・バスタオル抵抗・うつ伏せYTWで肩全域を鍛える40分",
-      "defaultStretchId": "split_road_2",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_harp",
       "blocks": [
         {
@@ -2296,7 +2472,7 @@ window.WORKOUT_DATA = {
       "shortTheme": "腕・腹(ホテル)",
       "title": "HOTEL ARMS & ABS｜ベッド端ディップス ＆ タオル全力カール",
       "subtitle": "出張最終日も腕パンパン！ベッド端の三頭ディップスとバスタオル抵抗カールで仕上げる40分",
-      "defaultStretchId": "split_road_4",
+      "defaultStretchId": "split_ami_180",
       "defaultMeditationId": "meditation_mindfulness",
       "blocks": [
         {

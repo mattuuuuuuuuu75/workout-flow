@@ -84,6 +84,7 @@ def collect_all_texts():
         "セット3です！きつくなってきたところからが一番効きますよ、一緒に頑張りましょう！",
         "ラスト、セット4です！反動を使わずに最後まで絞り切っていきましょう。スタートです！",
         "はい、ここで左右の手を入れ替えましょう！反対側も丁寧に効かせていきますよ！",
+        "はい、ここで左右を入れ替えましょう！反対側も気持ちよく伸ばしていきますよ！",
         "40分セッション完走、本当にお疲れ様でした！今日も素晴らしい積み重ねでしたね。最後に開脚の記録も残しておきましょう！",
         "瞑想まで含めたフルセッション完走、本当にお疲れ様でした！体も心もスッキリ整いましたね。最後に今日の記録も残しておきましょう！",
         "燃焼時短と5分瞑想の完走、お疲れ様でした！短時間でしっかり燃やして心もスッキリ整いましたね。今日の記録も残しておきましょう！",
@@ -102,12 +103,25 @@ def collect_all_texts():
     if json_match:
         wd = json.loads(json_match.group(1))
         for sp in wd.get("stretchPool", []):
+            if sp.get("speech"):
+                texts.add(sp["speech"].strip())
             cat = (sp.get("category") or "").strip()
             if cat:
                 texts.add(f"本日の股割りストレッチは、{cat}、のメニューです！息をふーっと吐きながら、気持ちよく伸ばしていきましょうね。")
         for mp in wd.get("meditationPool", []):
             if mp.get("speech"):
                 texts.add(mp["speech"].strip())
+        for cd in (wd.get("partCooldownStretches") or {}).values():
+            if isinstance(cd, dict) and cd.get("speech"):
+                texts.add(cd["speech"].strip())
+        for loc_map in (wd.get("partTransitionMeta") or {}).values():
+            if isinstance(loc_map, dict):
+                for tr in loc_map.values():
+                    if isinstance(tr, dict) and tr.get("speech"):
+                        texts.add(tr["speech"].strip())
+        split_chk = wd.get("splitMaxCheckStep") or {}
+        if isinstance(split_chk, dict) and split_chk.get("speech"):
+            texts.add(split_chk["speech"].strip())
         for group_key in ("homePlans", "hotelPlans"):
             for plan in (wd.get(group_key) or {}).values():
                 for blk in plan.get("blocks", []):
