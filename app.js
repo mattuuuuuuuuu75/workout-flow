@@ -6,8 +6,8 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.8.2';
-  const APP_BUILD_ID = '20261230-v482';
+  const APP_VERSION = '4.8.3';
+  const APP_BUILD_ID = '20261230-v483';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -4001,12 +4001,29 @@
     const deduped = queue.filter((item) => {
       if (item.endpoint !== endpoint) return true;
       if (endpoint === '/api/plates' && item.payload?.exerciseId === payload?.exerciseId) return false;
-      if (endpoint === '/api/session' && item.payload?.date === payload?.date) return false;
+      if (
+        endpoint === '/api/session' &&
+        item.payload?.date === payload?.date &&
+        item.payload?.dayKey === payload?.dayKey
+      ) {
+        return false;
+      }
       if (endpoint === '/api/split-level' && item.payload?.date === payload?.date) return false;
       return true;
     });
     deduped.push({ endpoint, payload, queuedAt: Date.now() });
     saveJson(STORAGE_KEYS.pendingQueue, deduped.slice(-25));
+  }
+
+  function getLogSessionKey(entry) {
+    if (!entry || !entry.date) return '';
+    if (entry.sessionId && /_d[0-6]$/.test(String(entry.sessionId))) {
+      return String(entry.sessionId);
+    }
+    if (typeof entry.dayKey === 'number' && entry.dayKey >= 0 && entry.dayKey <= 6) {
+      return `wf_${entry.date}_d${entry.dayKey}`;
+    }
+    return entry.sessionId ? String(entry.sessionId) : `wf_${entry.date}`;
   }
 
   async function relayRequest(endpoint, method = 'GET', payload = null, { allowQueue = true } = {}) {
@@ -4181,14 +4198,23 @@
     if (Array.isArray(data.logs)) {
       const logMap = new Map();
       state.logs.forEach((l) => {
-        if (l && l.date) logMap.set(l.date, { ...l });
+        if (!l || !l.date) return;
+        logMap.set(getLogSessionKey(l), { ...l });
       });
-      data.logs.forEach((cl) => {
+      data.logs.forEach((cl, cloudIdx) => {
         if (!cl || !cl.date) return;
-        const prev = logMap.get(cl.date) || {};
-        logMap.set(cl.date, {
+        const key = getLogSessionKey(cl);
+        const legacyKey = `wf_${cl.date}`;
+        const legacyEntry = key !== legacyKey ? logMap.get(legacyKey) : null;
+        if (legacyEntry && legacyEntry.dayKey === undefined) {
+          logMap.delete(legacyKey);
+        }
+        const prev = logMap.get(key) || legacyEntry || {};
+        logMap.set(key, {
           ...prev,
           ...cl,
+          sessionId: cl.sessionId || key,
+          cloudOrder: cloudIdx,
           splitLevel: cl.splitLevel || prev.splitLevel || null,
           splitMemo: cl.splitMemo || prev.splitMemo || '',
           meditationDone: Boolean(cl.meditationDone || prev.meditationDone)
@@ -4225,7 +4251,14 @@
           saveJson(STORAGE_KEYS.rpeMap, state.rpeMap);
         }
       });
-      state.logs = [...logMap.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      state.logs = [...logMap.values()].sort((a, b) => {
+        const cmp = String(b.date).localeCompare(String(a.date));
+        if (cmp !== 0) return cmp;
+        if (typeof a.cloudOrder === 'number' && typeof b.cloudOrder === 'number') {
+          return a.cloudOrder - b.cloudOrder;
+        }
+        return Number(b.updatedAtMs || 0) - Number(a.updatedAtMs || 0);
+      });
       saveJson(STORAGE_KEYS.logs, state.logs);
     }
 
@@ -4243,13 +4276,40 @@
   }
 
   function upsertLocalLog(dateStr, patch) {
-    const idx = state.logs.findIndex((l) => l.date === dateStr);
-    if (idx >= 0) {
-      state.logs[idx] = { ...state.logs[idx], ...patch };
-    } else {
-      state.logs.unshift({ date: dateStr, splitLevel: null, splitMemo: '', ...patch });
+    const targetDayKey = typeof patch?.dayKey === 'number' ? patch.dayKey : null;
+    const targetKey =
+      patch?.sessionId && /_d[0-6]$/.test(String(patch.sessionId))
+        ? String(patch.sessionId)
+        : targetDayKey !== null
+        ? `wf_${dateStr}_d${targetDayKey}`
+        : `wf_${dateStr}`;
+
+    let idx = state.logs.findIndex((l) => getLogSessionKey(l) === targetKey);
+    if (idx < 0 && targetDayKey === null) {
+      idx = state.logs.findIndex((l) => l.date === dateStr);
     }
-    state.logs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (idx < 0 && targetDayKey !== null) {
+      idx = state.logs.findIndex((l) => l.date === dateStr && l.dayKey === undefined);
+    }
+
+    const nextEntry = {
+      ...(idx >= 0 ? state.logs[idx] : { date: dateStr, splitLevel: null, splitMemo: '' }),
+      ...patch,
+      date: dateStr,
+      sessionId: patch?.sessionId || targetKey,
+      updatedAtMs: Date.now()
+    };
+
+    if (idx >= 0) {
+      state.logs[idx] = nextEntry;
+    } else {
+      state.logs.unshift(nextEntry);
+    }
+    state.logs.sort((a, b) => {
+      const cmp = String(b.date).localeCompare(String(a.date));
+      if (cmp !== 0) return cmp;
+      return Number(b.updatedAtMs || 0) - Number(a.updatedAtMs || 0);
+    });
     saveJson(STORAGE_KEYS.logs, state.logs);
   }
 
@@ -4257,12 +4317,16 @@
     const todayIso = getTodayJst();
     const plan = getActivePlan(state.selectedDay);
     const metrics = computeCurrentSessionMetrics();
-    const existing = state.logs.find((l) => l.date === todayIso);
+    const exactExisting = state.logs.find((l) => l.date === todayIso && l.dayKey === state.selectedDay);
+    const anyToday = state.logs.find((l) => l.date === todayIso);
 
     const hasMeditationInSession = metrics.meditationMin > 0;
-    const medDone = Boolean(hasMeditationInSession || existing?.meditationDone);
+    const medDone = Boolean(hasMeditationInSession || exactExisting?.meditationDone);
+    const inheritedSplitLevel = exactExisting?.splitLevel || anyToday?.splitLevel || null;
+    const inheritedSplitMemo = exactExisting?.splitMemo || anyToday?.splitMemo || '';
 
     upsertLocalLog(todayIso, {
+      sessionId: `wf_${todayIso}_d${state.selectedDay}`,
       dayKey: state.selectedDay,
       locationMode: state.locationMode,
       durationMode: state.durationMode,
@@ -4274,8 +4338,8 @@
       meditationDone: medDone,
       weightsSummary: metrics.weightsSummary,
       weightsMap: metrics.weightsMap,
-      splitLevel: existing?.splitLevel || null,
-      splitMemo: existing?.splitMemo || ''
+      splitLevel: inheritedSplitLevel,
+      splitMemo: inheritedSplitMemo
     });
     updateStreakBadge();
     renderWeeklyStamps();
@@ -4293,8 +4357,8 @@
       flexMin: metrics.flexMin,
       meditationMin: metrics.meditationMin,
       meditationDone: medDone,
-      splitLevel: existing?.splitLevel || undefined,
-      splitMemo: existing?.splitMemo || undefined,
+      splitLevel: inheritedSplitLevel || undefined,
+      splitMemo: inheritedSplitMemo || undefined,
       weightsMap: metrics.weightsMap,
       weightsSummary: metrics.weightsSummary,
       meditationTitle: hasMeditationInSession ? metrics.meditationTitle : ''
@@ -4313,9 +4377,12 @@
     const todayIso = getTodayJst();
     const plan = getActivePlan(state.selectedDay);
     const medObj = getAllMeditations().find((m) => m.id === state.selectedMeditationId);
-    const existing = state.logs.find((l) => l.date === todayIso);
+    const existing =
+      state.logs.find((l) => l.date === todayIso && l.dayKey === state.selectedDay) ||
+      state.logs.find((l) => l.date === todayIso);
 
     upsertLocalLog(todayIso, {
+      sessionId: existing?.sessionId,
       dayKey: existing?.dayKey ?? state.selectedDay,
       locationMode: existing?.locationMode || state.locationMode,
       durationMode: existing?.durationMode || state.durationMode,
@@ -4330,7 +4397,7 @@
       date: todayIso,
       locationMode: state.locationMode,
       durationMode: existing?.durationMode || state.durationMode,
-      dayKey: state.selectedDay,
+      dayKey: existing?.dayKey ?? state.selectedDay,
       dayLabel: plan.dayLabel,
       meditationMin: 5,
       meditationDone: true,
@@ -5075,7 +5142,10 @@
 
     renderSessionWeightsEditor();
 
-    const todayRec = state.logs.find((l) => l.date === getTodayJst());
+    const todayIso = getTodayJst();
+    const todayRec =
+      state.logs.find((l) => l.date === todayIso && l.dayKey === state.selectedDay) ||
+      state.logs.find((l) => l.date === todayIso);
     el.splitLevelBtns.querySelectorAll('button').forEach((b) => {
       b.classList.toggle('saved', Boolean(todayRec && Number(b.dataset.level) === Number(todayRec.splitLevel)));
     });
@@ -5093,11 +5163,14 @@
   function saveSplitProgress({ splitLevel, splitMemo }) {
     const todayIso = getTodayJst();
     const plan = getActivePlan(state.selectedDay);
-    const existing = state.logs.find((l) => l.date === todayIso);
+    const existing =
+      state.logs.find((l) => l.date === todayIso && l.dayKey === state.selectedDay) ||
+      state.logs.find((l) => l.date === todayIso);
     const nextLv = splitLevel !== undefined ? splitLevel : existing?.splitLevel || null;
     const nextMemo = splitMemo !== undefined ? splitMemo : existing?.splitMemo || '';
 
     upsertLocalLog(todayIso, {
+      sessionId: existing?.sessionId,
       dayKey: existing?.dayKey ?? state.selectedDay,
       locationMode: existing?.locationMode || state.locationMode,
       durationMode: existing?.durationMode || state.durationMode,
@@ -5105,6 +5178,15 @@
       splitLevel: nextLv,
       splitMemo: nextMemo
     });
+
+    // 同日の別メニュー記録がある場合も当日の開脚レベル・メモを揃える
+    state.logs.forEach((l) => {
+      if (l.date === todayIso) {
+        l.splitLevel = nextLv;
+        l.splitMemo = nextMemo;
+      }
+    });
+    saveJson(STORAGE_KEYS.logs, state.logs);
 
     updateStreakBadge();
     renderWeeklyStamps();
@@ -5116,7 +5198,7 @@
         date: todayIso,
         splitLevel: nextLv || undefined,
         splitMemo: nextMemo,
-        dayKey: state.selectedDay,
+        dayKey: existing?.dayKey ?? state.selectedDay,
         dayLabel: plan.dayLabel,
         locationMode: state.locationMode,
         durationMode: state.durationMode,
@@ -5141,6 +5223,7 @@
       4: '💪 Lv.4 肘がついた！',
       5: '🔥 Lv.5 胸ペター！'
     };
+    const dowLabels = ['日曜', '月曜', '火曜', '水曜', '木曜', '金曜', '土曜'];
     const recent = state.logs.slice(0, 6);
     el.recentLogsList.innerHTML = recent.length
       ? recent
@@ -5148,7 +5231,7 @@
             const locIcon = l.locationMode === 'hotel' ? '🏨' : '🏠';
             const durIcon =
               l.durationMode === 'burn'
-                ? '🔥燃焼時短 '
+                ? '🔥燃焼25m '
                 : l.durationMode === 'short'
                 ? '⚡時短 '
                 : l.durationMode === 'care'
@@ -5158,7 +5241,13 @@
             const wTag = l.weightsSummary ? ` ・ 🏋️${l.weightsSummary}` : '';
             const splitTag = l.splitLevel ? ` ・ <strong>${levelLabels[l.splitLevel]}</strong>` : '';
             const memoTag = l.splitMemo ? ` ・ 💬${l.splitMemo}` : '';
-            return `<div>📅 ${l.date} ${locIcon}${durIcon}（${l.theme || '実践'}）${wTag}${medTag}${splitTag}${memoTag}</div>`;
+            const rawTheme = l.theme || '実践';
+            const dayName = typeof l.dayKey === 'number' && dowLabels[l.dayKey] ? dowLabels[l.dayKey] : '';
+            const menuLabel =
+              dayName && !rawTheme.startsWith(dayName) && rawTheme !== '5分間の瞑想'
+                ? `${dayName}・${rawTheme}`
+                : rawTheme;
+            return `<div>📅 ${l.date} ${locIcon}${durIcon}（${menuLabel}）${wTag}${medTag}${splitTag}${memoTag}</div>`;
           })
           .join('')
       : '<div>まだ記録がありません。セッション完走または上の記録ボタンから残せます！</div>';
