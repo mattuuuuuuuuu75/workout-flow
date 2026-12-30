@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.9.1 — 全34種目イラスト刷新（実機B00QYBTG2C完全準拠・部位ケア男性統一・画像キャッシュ自動更新）
+// 筋トレNOW スタジオ v4.9.2 — 新・純粋生体バイタル客観スコア(1.0〜10.0)6段階基準連動＆全34イラスト刷新
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.9.1';
-  const APP_BUILD_ID = '20261230-v491';
+  const APP_VERSION = '4.9.2';
+  const APP_BUILD_ID = '20261230-v492';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -249,7 +249,17 @@
     editingSetOverride: null,
     editingSetExId: null,
     rpeMap: loadJson(STORAGE_KEYS.rpeMap, {}),
-    morningCondition: loadJson(STORAGE_KEYS.morningCond, null),
+    morningCondition: (() => {
+      const cached = loadJson(STORAGE_KEYS.morningCond, null);
+      // 旧基準（objectiveScore10 未搭載・旧68bpm上限クランプ時代）のローカルキャッシュは破棄して新API基準へ即時更新
+      if (cached && cached.objectiveScore10 === undefined) {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.morningCond);
+        } catch (_) {}
+        return null;
+      }
+      return cached;
+    })(),
     morningHealthPollTimer: null,
     morningHealthPollCount: 0,
     isRefreshingMorningHealth: false,
@@ -3073,7 +3083,29 @@
 
   function isTodayMorningConditionReady(mc = state.morningCondition) {
     if (!mc || !mc.date) return false;
-    return mc.date === getTodayJst() && mc.isToday !== false && (mc.sleepScore !== null || mc.sleepHours !== null);
+    const hasObjectiveOrSleep =
+      (mc.objectiveScore10 !== null && mc.objectiveScore10 !== undefined) ||
+      mc.sleepScore !== null ||
+      mc.sleepHours !== null;
+    return mc.date === getTodayJst() && mc.isToday !== false && hasObjectiveOrSleep;
+  }
+
+  function formatMorningScoreToastSuffix(mc) {
+    if (!mc) return '';
+    if (mc.objectiveScore10 !== null && mc.objectiveScore10 !== undefined) {
+      const scStr = Number(mc.objectiveScore10).toFixed(1);
+      const lbl = mc.statusLabel ? ` ${mc.statusLabel}` : '';
+      return `（客観 ${scStr}/10${lbl}）`;
+    }
+    return mc.sleepScore ? `（睡眠スコア ${mc.sleepScore}点）` : '';
+  }
+
+  function isOverloadSuppressedByMorningFatigue(mc = state.morningCondition) {
+    if (!isTodayMorningConditionReady(mc)) return false;
+    if (mc.allowOverload === false) return true;
+    if (mc.tier === 'recovery' || mc.tier === 'depletion') return true;
+    if (typeof mc.objectiveScore10 === 'number' && mc.objectiveScore10 < 5.2) return true;
+    return false;
   }
 
   async function refreshMorningConditionOnly({ manual = false } = {}) {
@@ -3099,8 +3131,8 @@
         if (nowReady) {
           stopMorningHealthPolling();
           if (!wasReady || manual) {
-            const sc = data.morningCondition.sleepScore ? `（睡眠スコア ${data.morningCondition.sleepScore}点）` : '';
-            showAppToast(`🌅 今朝のコンディション${sc}を反映しました！`, 3200);
+            const sc = formatMorningScoreToastSuffix(data.morningCondition);
+            showAppToast(`🌅 今朝のコンディション${sc}を反映しました！`, 3400);
           }
           return true;
         }
@@ -3157,17 +3189,24 @@
     }
 
     const readyToday = isTodayMorningConditionReady(mc);
-    el.morningConditionBar.classList.remove('hidden', 'tier-boost', 'tier-recovery', 'tier-pending');
+    el.morningConditionBar.classList.remove(
+      'hidden',
+      'tier-boost',
+      'tier-recovery',
+      'tier-depletion',
+      'tier-pending'
+    );
+    el.mcActionBtn.classList.remove('is-applied');
 
     if (!readyToday) {
       el.morningConditionBar.classList.add('tier-pending');
       el.mcBadge.textContent = state.isRefreshingMorningHealth
-        ? '🔄 今朝の睡眠スコアを確認中...'
-        : '⏳ 今朝の睡眠スコア同期待ち';
+        ? '🔄 今朝の客観スコアを確認中...'
+        : '⏳ 今朝の客観スコア同期待ち';
       const rawVitals = String(mc.vitalsSummary || '').replace(/^(今朝:\s*|前日参考:\s*)/, '');
       el.mcVitals.textContent = rawVitals ? `前日参考: ${rawVitals}` : '';
       el.mcMessage.textContent =
-        'Pixel Watch から今朝のデータが上がり次第、自動で本日分へ切り替わります（右ボタンで即時再取得）';
+        'Pixel Watch から今朝のデータが上がり次第、自動で本日の客観スコアへ切り替わります（右ボタンで即時再取得）';
       el.mcActionBtn.classList.remove('hidden');
       el.mcActionBtn.textContent = state.isRefreshingMorningHealth ? '確認中...' : '🔄 今すぐ再取得';
       el.mcActionBtn.dataset.targetMode = 'refresh_health';
@@ -3175,23 +3214,34 @@
     }
 
     if (mc.tier === 'boost') el.morningConditionBar.classList.add('tier-boost');
-    if (mc.tier === 'recovery') el.morningConditionBar.classList.add('tier-recovery');
+    else if (mc.tier === 'depletion') el.morningConditionBar.classList.add('tier-depletion');
+    else if (mc.tier === 'recovery') el.morningConditionBar.classList.add('tier-recovery');
 
     el.mcBadge.textContent = mc.badge;
     const cleanVitals = String(mc.vitalsSummary || '');
     el.mcVitals.textContent = cleanVitals.startsWith('今朝:') ? cleanVitals : `今朝: ${cleanVitals}`;
     el.mcMessage.textContent = mc.message || '';
 
-    if (mc.tier === 'recovery' && state.durationMode === 'full') {
+    const recMode = mc.recommendedMode || 'full';
+    const curMode = state.durationMode || 'full';
+
+    if (recMode === 'care' && curMode !== 'care') {
+      // 客観スコア < 4.0（🚨身体消耗 / 🆘強い身体消耗）または4.5h未満の深刻な短眠：通常・燃焼・時短いずれからでもケア15mを提案
       el.mcActionBtn.classList.remove('hidden');
-      el.mcActionBtn.textContent = mc.recommendedMode === 'care' ? '🧘 ケア15mへ切替' : '⚡ 時短20mへ切替';
-      el.mcActionBtn.dataset.targetMode = mc.recommendedMode || 'short';
-    } else if (state.durationMode !== 'full') {
+      el.mcActionBtn.textContent = '🧘 ケア15mへ切替';
+      el.mcActionBtn.dataset.targetMode = 'care';
+    } else if (recMode === 'short' && (curMode === 'full' || curMode === 'burn')) {
+      // 客観スコア 4.0〜5.1（🟠やや疲労・自律神経負荷）：通常40m・燃焼25mからHIIT省略の時短20mを提案
       el.mcActionBtn.classList.remove('hidden');
+      el.mcActionBtn.textContent = '⚡ 時短20mへ切替';
+      el.mcActionBtn.dataset.targetMode = 'short';
+    } else if (curMode !== 'full') {
+      el.mcActionBtn.classList.remove('hidden');
+      el.mcActionBtn.classList.add('is-applied');
       el.mcActionBtn.textContent =
-        state.durationMode === 'burn'
+        curMode === 'burn'
           ? '✓ 燃焼25m中 (通常へ)'
-          : state.durationMode === 'short'
+          : curMode === 'short'
           ? '✓ 時短20m中 (通常へ)'
           : '✓ ケア15m中 (通常へ)';
       el.mcActionBtn.dataset.targetMode = 'full';
@@ -3416,14 +3466,21 @@
   }
 
   function renderOverloadAndRpe(step, activeTarget) {
-    // 1. 漸進性過負荷（ピン＋1枚 / ホテル負荷＋1Lv提案）バナー
+    // 1. 漸進性過負荷（ピン＋1枚 / ホテル負荷＋1Lv提案）バナー（客観スコア < 5.2 の疲労・消耗日は無理な増量提案を自動保留）
     if (el.overloadBanner) {
       el.overloadBanner.classList.add('hidden');
+      el.overloadBanner.classList.remove('fatigue-hold');
+      if (el.overloadAcceptBtn) el.overloadAcceptBtn.classList.remove('hidden');
       if (activeTarget && !activeTarget.isPostExercise) {
         const exId = activeTarget.exerciseId;
         const isWeightEx = !activeTarget.hidePlates && Boolean(HOME_PLATE_EXERCISES[exId]);
         const rpe = state.rpeMap[exId] || {};
         const todayIso = getTodayJst();
+        const fatigueHold = isOverloadSuppressedByMorningFatigue();
+        const objScTxt =
+          state.morningCondition?.objectiveScore10 != null
+            ? `客観${Number(state.morningCondition.objectiveScore10).toFixed(1)}/10`
+            : '疲労ケア推奨';
 
         if (isWeightEx) {
           const curMaxPlates = computeMaxPlatesForExercise(exId, activeTarget.defaultPlates);
@@ -3433,14 +3490,21 @@
             rpe.lastUpgradeDate !== todayIso &&
             curMaxPlates < DATA.maxPlates
           ) {
-            const nextPlates = curMaxPlates + 1;
-            const nextDet = formatPlateDetail(nextPlates);
             el.overloadBanner.classList.remove('hidden');
-            el.overloadBanner.dataset.exerciseId = exId;
-            el.overloadBanner.dataset.nextPlates = String(nextPlates);
-            el.overloadBanner.dataset.isWeightEx = '1';
-            el.overloadBanner.dataset.exerciseName = activeTarget.title;
-            el.overloadText.textContent = `🚀 全Set10回＆${rpe.easyStreak}連続「余裕😊」！${curMaxPlates}→${nextPlates}枚目(${nextDet.kg}kg)へ上げますか？`;
+            if (fatigueHold) {
+              el.overloadBanner.classList.add('fatigue-hold');
+              if (el.overloadAcceptBtn) el.overloadAcceptBtn.classList.add('hidden');
+              delete el.overloadBanner.dataset.exerciseId;
+              el.overloadText.textContent = `🛡️ ${rpe.easyStreak}連続「余裕」達成中ですが、今朝は${objScTxt}のため増量せず${curMaxPlates}枚目キープ推奨（回復日に＋1枚提案します）`;
+            } else {
+              const nextPlates = curMaxPlates + 1;
+              const nextDet = formatPlateDetail(nextPlates);
+              el.overloadBanner.dataset.exerciseId = exId;
+              el.overloadBanner.dataset.nextPlates = String(nextPlates);
+              el.overloadBanner.dataset.isWeightEx = '1';
+              el.overloadBanner.dataset.exerciseName = activeTarget.title;
+              el.overloadText.textContent = `🚀 全Set10回＆${rpe.easyStreak}連続「余裕😊」！${curMaxPlates}→${nextPlates}枚目(${nextDet.kg}kg)へ上げますか？`;
+            }
           }
         } else {
           const curMaxLv = computeMaxLoadLevelForExercise(exId);
@@ -3450,14 +3514,21 @@
             rpe.lastUpgradeDate !== todayIso &&
             curMaxLv < MAX_LOAD_LV
           ) {
-            const nextLv = curMaxLv + 1;
-            const nextMeta = formatLoadLevelDetail(nextLv);
             el.overloadBanner.classList.remove('hidden');
-            el.overloadBanner.dataset.exerciseId = exId;
-            el.overloadBanner.dataset.nextPlates = String(nextLv);
-            el.overloadBanner.dataset.isWeightEx = '0';
-            el.overloadBanner.dataset.exerciseName = activeTarget.title;
-            el.overloadText.textContent = `🚀 全Setクリア＆${rpe.easyStreak}連続「余裕😊」！Lv.${curMaxLv}→Lv.${nextLv}(${nextMeta.short})へ上げますか？`;
+            if (fatigueHold) {
+              el.overloadBanner.classList.add('fatigue-hold');
+              if (el.overloadAcceptBtn) el.overloadAcceptBtn.classList.add('hidden');
+              delete el.overloadBanner.dataset.exerciseId;
+              el.overloadText.textContent = `🛡️ ${rpe.easyStreak}連続「余裕」達成中ですが、今朝は${objScTxt}のためLv.${curMaxLv}キープ推奨（回復日に＋1Lv提案します）`;
+            } else {
+              const nextLv = curMaxLv + 1;
+              const nextMeta = formatLoadLevelDetail(nextLv);
+              el.overloadBanner.dataset.exerciseId = exId;
+              el.overloadBanner.dataset.nextPlates = String(nextLv);
+              el.overloadBanner.dataset.isWeightEx = '0';
+              el.overloadBanner.dataset.exerciseName = activeTarget.title;
+              el.overloadText.textContent = `🚀 全Setクリア＆${rpe.easyStreak}連続「余裕😊」！Lv.${curMaxLv}→Lv.${nextLv}(${nextMeta.short})へ上げますか？`;
+            }
           }
         }
       }
@@ -4627,8 +4698,8 @@
       saveJson(STORAGE_KEYS.morningCond, data.morningCondition);
       ensureMorningHealthPollingIfNeeded();
       if (!wasReady && isTodayMorningConditionReady(data.morningCondition) && data.morningCondition.liveSyncedNow) {
-        const sc = data.morningCondition.sleepScore ? `（睡眠スコア ${data.morningCondition.sleepScore}点）` : '';
-        showAppToast(`🌅 今朝のコンディション${sc}をリアルタイム取得しました！`, 3200);
+        const sc = formatMorningScoreToastSuffix(data.morningCondition);
+        showAppToast(`🌅 今朝のコンディション${sc}をリアルタイム取得しました！`, 3400);
       }
     }
 
@@ -6518,10 +6589,68 @@
   }
 
   // -------------------- Boot --------------------
+  function applyLocalhostDemoConditionIfRequested() {
+    const host = window.location.hostname;
+    if (host !== 'localhost' && host !== '127.0.0.1') return;
+    const demoCond = new URLSearchParams(window.location.search).get('demoCond');
+    if (!demoCond) return;
+    const todayIso = getTodayJst();
+    state.durationMode = 'full';
+    state.rpeMap = {
+      ...state.rpeMap,
+      mon_chest_press_wide: { easyStreak: 2, lastRpe: 'easy', lastReps: 10, setRepsText: '10/10/10/10回' }
+    };
+    const presets = {
+      mild: {
+        date: todayIso,
+        isToday: true,
+        tier: 'recovery',
+        statusKey: 'mild_dip',
+        statusLabel: 'やや疲労・自律神経負荷',
+        objectiveScore10: 4.7,
+        allowOverload: false,
+        recommendedMode: 'short',
+        badge: '🟠 客観 4.7/10｜やや疲労・時短推奨',
+        vitalsSummary: '今朝: 睡眠 10h29m(85点)💤 ・ HRV 25.6ms(基準29) ・ 心拍 79bpm(基準71)',
+        message: '反動長眠・自律神経が回復途上です。増量は控え、HIITを省く「⚡時短20m（2Set＋開脚＋瞑想）」で整えるのがおすすめです。'
+      },
+      depletion: {
+        date: todayIso,
+        isToday: true,
+        tier: 'depletion',
+        statusKey: 'depletion',
+        statusLabel: '身体消耗・休養推奨',
+        objectiveScore10: 3.5,
+        allowOverload: false,
+        recommendedMode: 'care',
+        badge: '🚨 客観 3.5/10｜身体消耗・ケア推奨',
+        vitalsSummary: '今朝: 睡眠 7h01m(89点) ・ HRV 12.2ms(基準29) ・ 心拍 81bpm(基準71)',
+        message: '生体バイタルが消耗圏です。気力で押し切らず、ウエイト休止の「🧘ケア15m（開脚＋5分瞑想）」への切替をおすすめします。'
+      },
+      boost: {
+        date: todayIso,
+        isToday: true,
+        tier: 'boost',
+        statusKey: 'peak',
+        statusLabel: '高回復・充実',
+        objectiveScore10: 8.6,
+        allowOverload: true,
+        recommendedMode: 'full',
+        badge: '🔥 客観 8.6/10｜高回復・充実',
+        vitalsSummary: '今朝: 睡眠 7h30m(91点) ・ HRV 39.2ms(基準29) ・ 心拍 67bpm(基準71)',
+        message: '睡眠・自律神経ともに高回復！通常40分フル編成で、余裕種目はピン＋1枚への挑戦日和です。'
+      }
+    };
+    if (presets[demoCond]) {
+      state.morningCondition = presets[demoCond];
+    }
+  }
+
   function init() {
     if (el.appVersionBadge) {
       el.appVersionBadge.textContent = `v${APP_VERSION} (自動更新ON)`;
     }
+    applyLocalhostDemoConditionIfRequested();
     stabilizeFullscreenViewport();
     updateVoiceBtnUI();
     updateSyncUI();

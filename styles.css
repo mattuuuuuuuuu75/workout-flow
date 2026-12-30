@@ -2167,6 +2167,14 @@ body[data-phase="WORK"] .visual-guide-frame {
   border-color: #fed7aa;
   border-left-color: var(--brand-orange);
 }
+.morning-cond-bar.tier-depletion {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+.morning-cond-bar.tier-depletion .mc-badge {
+  color: #991b1b;
+}
 .morning-cond-bar.tier-pending {
   background: #f8fafc;
   border-color: #cbd5e1;
@@ -2215,6 +2223,22 @@ body[data-phase="WORK"] .visual-guide-frame {
 .mc-action-btn:hover {
   background: var(--brand-orange-dark);
 }
+.morning-cond-bar.tier-depletion .mc-action-btn {
+  background: #dc2626;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3);
+}
+.morning-cond-bar.tier-depletion .mc-action-btn:hover {
+  background: #b91c1c;
+}
+.mc-action-btn.is-applied,
+.morning-cond-bar.tier-depletion .mc-action-btn.is-applied {
+  background: #334155;
+  box-shadow: none;
+}
+.mc-action-btn.is-applied:hover,
+.morning-cond-bar.tier-depletion .mc-action-btn.is-applied:hover {
+  background: #1e293b;
+}
 
 /* 🚀 漸進性過負荷（ピン＋1枚提案）バナー */
 .overload-banner {
@@ -2227,6 +2251,14 @@ body[data-phase="WORK"] .visual-guide-frame {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+.overload-banner.fatigue-hold {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+.overload-banner.fatigue-hold .overload-text {
+  color: #475569;
+  font-weight: 700;
 }
 .overload-text {
   font-size: 0.7rem;
