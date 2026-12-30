@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.9.2 — 新・純粋生体バイタル客観スコア(1.0〜10.0)6段階基準連動＆全34イラスト刷新
+// 筋トレNOW スタジオ v4.9.3 — YouTube切替時の全画面下ずれ完全封殺＆開始後の右ペイン1画面収容（スクロールゼロ化）
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.9.2';
-  const APP_BUILD_ID = '20261230-v492';
+  const APP_VERSION = '4.9.3';
+  const APP_BUILD_ID = '20261231-v493';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -370,6 +370,7 @@
     heroStartBtn: document.getElementById('heroStartBtn'),
 
     morningConditionBar: document.getElementById('morningConditionBar'),
+    controlPane: document.querySelector('.control-pane'),
     mcBadge: document.getElementById('mcBadge'),
     mcVitals: document.getElementById('mcVitals'),
     mcMessage: document.getElementById('mcMessage'),
@@ -489,8 +490,6 @@
   };
 
   // -------------------- Fullscreen & Viewport Stabilization --------------------
-  let lastLockedVv = { top: null, left: null, width: null, height: null, mode: '' };
-
   function isScrollablePortraitViewport() {
     return window.innerWidth <= 679 && window.innerHeight >= window.innerWidth;
   }
@@ -506,6 +505,11 @@
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(ae.isContentEditable);
   }
 
+  // セッション開始前かつ最初の画面（STEP 1）の時だけコンディション切替・部位合体案内を表示し、開始後・次画面以降は右ペインを重量/回数操作に専念させる
+  function isInitialPreStartStandby() {
+    return !state.hasStartedOnce && !state.isRunning && state.currentIndex === 0;
+  }
+
   function stabilizeFullscreenViewport() {
     const fs = isFullscreenActive();
     if (document.documentElement) {
@@ -516,23 +520,24 @@
     }
 
     const lockEl = el.appViewportLock;
-    if (isScrollablePortraitViewport()) {
-      if (lockEl && lastLockedVv.mode !== 'portrait') {
+    if (lockEl) {
+      // 旧仕様の visualViewport.offsetTop インライン top 指定は iPad Chrome 全画面＋YouTube再生時に下ずれ・上部黒帯を生むため常にクリアし CSS inset:0!important で物理上端(0px)に完全密着させる
+      if (lockEl.style.top || lockEl.style.left || lockEl.style.width || lockEl.style.height) {
         lockEl.style.top = '';
         lockEl.style.left = '';
         lockEl.style.width = '';
         lockEl.style.height = '';
-        lastLockedVv = { top: null, left: null, width: null, height: null, mode: 'portrait' };
       }
-      return;
     }
 
-    if (isTextInputFocused()) {
+    if (isScrollablePortraitViewport() || isTextInputFocused()) {
       return;
     }
 
     try {
-      window.scrollTo(0, 0);
+      if (window.scrollX !== 0 || window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
     } catch (_) {}
     if (
       document.documentElement &&
@@ -545,29 +550,9 @@
       document.body.scrollTop = 0;
       document.body.scrollLeft = 0;
     }
-
-    // iPad Chrome (WKWebView) で全画面中・YouTube再生時にレイアウトビューポートが下へ押し下げられた場合でも、
-    // visualViewport.offsetTop に合わせてコンテナ原点を補正し、メニュー（.site-header）を常に画面物理上端(0px)へ固定する
-    if (lockEl) {
-      const vv = window.visualViewport;
-      const targetTop = vv ? Math.round((vv.offsetTop || 0) * 10) / 10 : 0;
-      const targetLeft = vv ? Math.round((vv.offsetLeft || 0) * 10) / 10 : 0;
-      const targetW = Math.round(vv && vv.width ? vv.width : window.innerWidth);
-      const targetH = Math.round(vv && vv.height ? vv.height : window.innerHeight);
-
-      if (
-        lastLockedVv.mode !== 'locked' ||
-        lastLockedVv.top !== targetTop ||
-        lastLockedVv.left !== targetLeft ||
-        lastLockedVv.width !== targetW ||
-        lastLockedVv.height !== targetH
-      ) {
-        lockEl.style.top = `${targetTop}px`;
-        lockEl.style.left = `${targetLeft}px`;
-        lockEl.style.width = `${targetW}px`;
-        lockEl.style.height = `${targetH}px`;
-        lastLockedVv = { top: targetTop, left: targetLeft, width: targetW, height: targetH, mode: 'locked' };
-      }
+    if (lockEl && (lockEl.scrollTop !== 0 || lockEl.scrollLeft !== 0)) {
+      lockEl.scrollTop = 0;
+      lockEl.scrollLeft = 0;
     }
   }
 
@@ -2825,6 +2810,7 @@
     const vars = {
       playsinline: 1,
       fs: 0,
+      disablekb: 1,
       rel: 0,
       modestbranding: 1,
       controls: 1,
@@ -2850,8 +2836,11 @@
           try {
             const ifr = state.ytPlayer.getIframe && state.ytPlayer.getIframe();
             if (ifr) {
-              ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+              // picture-in-picture / fullscreen 権限を外し、iPadOS AVKit が動画再生開始時に全画面インセットを再構成して画面を押し下げる挙動を封殺
+              ifr.setAttribute('allow', 'autoplay; encrypted-media');
               ifr.removeAttribute('allowfullscreen');
+              ifr.setAttribute('tabindex', '-1');
+              ifr.setAttribute('scrolling', 'no');
             }
           } catch (_) {}
           stabilizeFullscreenViewport();
@@ -3182,6 +3171,11 @@
 
   function renderMorningCondition() {
     if (!el.morningConditionBar) return;
+    // 最初の待機画面（STEP 1・開始前）でのみ表示し、セッション開始後またはSTEP 2以降は非表示にして重量・回数パネルを1画面に収める
+    if (!isInitialPreStartStandby()) {
+      el.morningConditionBar.classList.add('hidden');
+      return;
+    }
     const mc = state.morningCondition;
     if (!mc || !mc.badge) {
       el.morningConditionBar.classList.add('hidden');
@@ -3624,6 +3618,7 @@
     const extraParts = orderedParts.filter((pk) => pk !== state.selectedDay);
 
     if (el.openAddonModalBtn) {
+      el.openAddonModalBtn.classList.toggle('hidden', !isInitialPreStartStandby());
       el.openAddonModalBtn.classList.toggle('active', customActive);
       if (extraParts.length > 0) {
         const names = extraParts.map((pk) => STRENGTH_PART_META[pk]?.shortName || '').join('・');
@@ -3636,6 +3631,12 @@
     }
 
     if (!el.weeklyMissedBar || !el.wmbText || !el.wmbOpenBtn) return;
+
+    // 最初の待機画面（STEP 1・開始前）でのみ表示し、セッション開始後またはSTEP 2以降は非表示にして右ペインを1画面完結させる
+    if (!isInitialPreStartStandby()) {
+      el.weeklyMissedBar.classList.add('hidden');
+      return;
+    }
 
     if (customActive && state.durationMode !== 'care') {
       const seqLabel = orderedParts.length
@@ -3700,6 +3701,12 @@
     if (!step) return;
 
     el.body.dataset.phase = state.hasStartedOnce ? step.themePhase : 'IDLE';
+    renderMorningCondition();
+    renderAddonStatusAndMissedUI();
+    if (el.controlPane && !isScrollablePortraitViewport()) {
+      el.controlPane.scrollTop = 0;
+    }
+    stabilizeFullscreenViewport();
 
     const hasStrengthSteps = state.steps.some((s) => Boolean(s.exerciseId));
     const locBadge =
@@ -6316,9 +6323,11 @@
     });
 
     el.fullscreenBtn.addEventListener('click', () => {
-      // WebKit の *|*:not(:root):fullscreen Top-Layer ルールを確実に適用させるため document.body を優先指定
+      // モーダル・トーストも含むルート固定ラッパー #appViewportLock (div:not(:root)) を直接 Top-Layer 全画面化する
       const targetEl =
-        document.body && (document.body.requestFullscreen || document.body.webkitRequestFullscreen)
+        el.appViewportLock && (el.appViewportLock.requestFullscreen || el.appViewportLock.webkitRequestFullscreen)
+          ? el.appViewportLock
+          : document.body && (document.body.requestFullscreen || document.body.webkitRequestFullscreen)
           ? document.body
           : document.documentElement;
       const fsActive = document.fullscreenElement || document.webkitFullscreenElement;
@@ -6456,6 +6465,14 @@
     document.addEventListener('fullscreenchange', onFullscreenTransition);
     document.addEventListener('webkitfullscreenchange', onFullscreenTransition);
     window.addEventListener('resize', stabilizeFullscreenViewport);
+    window.addEventListener('scroll', stabilizeFullscreenViewport, { passive: true });
+    document.addEventListener('scroll', stabilizeFullscreenViewport, { capture: true, passive: true });
+    window.addEventListener('blur', () => {
+      // YouTube クロスオリジン iframe が再生切替時にフォーカスを取得した瞬間の親ドキュメントスクロールを即時0pxへ引き戻す
+      stabilizeFullscreenViewport();
+      setTimeout(stabilizeFullscreenViewport, 50);
+      setTimeout(stabilizeFullscreenViewport, 200);
+    });
     window.addEventListener('orientationchange', () => {
       setTimeout(stabilizeFullscreenViewport, 100);
       setTimeout(stabilizeFullscreenViewport, 350);

@@ -72,20 +72,19 @@ body[data-phase="MEDITATION"] {
 html {
   width: 100%;
   height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   overscroll-behavior: none;
-  /* iPad全画面・Safe Area境界で万一余白が生じても白帯にならずヘッダー濃紺と一体化させる */
   background-color: var(--brand-topbar);
 }
 
 body {
   width: 100%;
   height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   overscroll-behavior: none;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -93,49 +92,60 @@ body {
   user-select: none;
 }
 
-/* iPad Chrome全画面時でも常に画面最上部（物理y=0）へヘッダーを固定するロックコンテナ */
+/* iPad Chrome 全画面＆YouTube切替時も常に物理上端(0px)へ密着固定するルートコンテナ（JSによるtop押し下げを完全廃止） */
 .app-viewport-lock {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  justify-content: flex-start;
+  align-items: stretch;
+  overflow: hidden !important;
   background-color: var(--bg-canvas);
 }
 
-/* WebKit Fullscreen API (:not(:root):fullscreen = body) で上部余白・下ずれを完全封殺 */
+/* WebKit Fullscreen API (:not(:root):fullscreen = #appViewportLock / body) で上部黒帯・下ずれ・focusスクロールを完全封殺 */
 html:fullscreen,
-html:-webkit-full-screen {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  background-color: var(--brand-topbar) !important;
-}
+html:-webkit-full-screen,
 html:fullscreen body,
 html:-webkit-full-screen body,
 body:fullscreen,
-body:-webkit-full-screen {
+body:-webkit-full-screen,
+.app-viewport-lock:fullscreen,
+.app-viewport-lock:-webkit-full-screen {
   position: fixed !important;
   inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow: visible !important;
+  transform: none !important;
+  overflow: hidden !important;
   background-color: var(--bg-canvas) !important;
+}
+.app-viewport-lock:fullscreen,
+.app-viewport-lock:-webkit-full-screen {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
 }
 :fullscreen::backdrop,
 :-webkit-full-screen::backdrop {
@@ -426,16 +436,17 @@ button {
   border-color: #0f172a;
 }
 
-/* YouTubeコンテナ */
+/* YouTubeコンテナ（visibility切替によるWebKitクロスオリジンiframe再アタッチ＆下ずれを防ぐため常時visible・背面待機） */
 .yt-stage-container {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: #000000;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  overflow: hidden;
+  contain: strict;
+  transition: opacity 0.2s ease;
 }
 .yt-stage-container iframe,
 #ytPlayer {
@@ -450,20 +461,17 @@ button {
 
 .stage-pane.mode-video .yt-stage-container {
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
   z-index: 5;
 }
 .stage-pane.mode-video .coach-board {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 
 /* IROTEC実演小窓（PiP） */
 .stage-pane.show-demo-pip .yt-stage-container {
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
   z-index: 9;
   inset: 58px 14px auto auto;
@@ -2331,9 +2339,12 @@ body[data-phase="WORK"] .visual-guide-frame {
   font-variant-numeric: tabular-nums;
 }
 .rpe-footer-hint {
-  margin-top: 5px;
+  margin-top: 4px;
   display: flex;
   justify-content: flex-end;
+}
+.rpe-footer-hint:has(.rpe-streak-hint:empty) {
+  display: none;
 }
 .rpe-streak-hint {
   font-size: 0.68rem;
@@ -2480,31 +2491,88 @@ body[data-phase="WORK"] .visual-guide-frame {
   }
 }
 
-@media (min-width: 900px) and (max-height: 830px) and (orientation: landscape) {
+@media (min-width: 900px) and (max-height: 860px) and (orientation: landscape) {
   .control-pane {
-    justify-content: flex-start;
-    gap: 7px;
+    justify-content: space-between;
+    gap: 6px;
   }
   .timer-callout-card {
-    padding: 9px 10px;
-    gap: 4px;
+    padding: 7px 10px;
+    gap: 3px;
+  }
+  .current-step-sub {
+    font-size: 0.69rem;
+  }
+  .timer-micro-header {
+    font-size: 0.71rem;
+    margin-top: 0;
   }
   .timer-white-inner {
-    padding: 7px 9px;
-    gap: 5px;
-  }
-  .timer-digits {
-    font-size: clamp(2rem, 4.1vh, 2.9rem);
-  }
-  .context-panel {
-    padding: 8px 10px;
-  }
-  .rep-quick-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 9px;
     gap: 4px;
   }
+  .timer-digits {
+    font-size: clamp(1.88rem, 3.8vh, 2.55rem);
+  }
+  .context-panel {
+    padding: 7px 10px;
+  }
+  .widget-heading-row {
+    margin-bottom: 4px;
+  }
+  .rpe-feedback-box:not(.hidden) + .plate-selector:not(.hidden) {
+    margin-top: 7px;
+    padding-top: 6px;
+  }
+  .overload-banner {
+    margin: 3px 0 5px;
+    padding: 4px 7px;
+  }
+  .set-log-strip {
+    margin-bottom: 4px;
+  }
+  /* iPad横幅(340px〜460px)なら8ボタンが1列に美しく収まり、休憩中の次セット重量設定がスクロールゼロで1画面完結する */
+  .rep-quick-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    margin: 4px 0 5px;
+  }
   .rep-pill {
-    padding: 5px 4px;
+    padding: 5px 1px;
+    font-size: 0.68rem;
+  }
+  .rpe-btn-row {
+    margin-top: 3px;
+    gap: 5px;
+  }
+  .rpe-btn {
+    padding: 5px 5px;
+    font-size: 0.72rem;
+  }
+  .stepper-btn {
+    width: 32px;
+    height: 30px;
+  }
+  .plate-num {
+    font-size: 1.2rem;
+  }
+  .next-up-bar {
+    padding: 6px 10px;
+  }
+  .ctrl-btn {
+    height: 40px;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 750px) and (orientation: landscape) {
+  .current-step-sub {
+    display: none;
+  }
+  .timer-digits {
+    font-size: clamp(1.75rem, 3.5vh, 2.25rem);
+  }
+  .ctrl-btn {
+    height: 38px;
   }
 }
 
@@ -2816,15 +2884,22 @@ body[data-phase="WORK"] .visual-guide-frame {
     min-height: 100% !important;
     background-color: var(--bg-canvas) !important;
   }
-  .app-viewport-lock {
+  .app-viewport-lock,
+  .app-viewport-lock:fullscreen,
+  .app-viewport-lock:-webkit-full-screen {
     position: static !important;
+    inset: auto !important;
     top: auto !important;
     left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
     width: 100% !important;
     height: auto !important;
     min-height: 100% !important;
     display: block !important;
-    overflow: visible !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* 3段グリッドヘッダー：1段目[ロゴ＋アイコン] / 2段目[自宅・ホテル＋進行バー] / 3段目[通常・燃焼25m・時短20m・ケア15m] */

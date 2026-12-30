@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>筋トレNOW スタジオ｜自宅IROTEC ＆ 出張ホテル対応</title>
   <link rel="icon" type="image/png" href="./images/shoko_avatar.png" />
-  <link rel="manifest" href="./manifest.json?v=4.9.2" />
-  <link rel="stylesheet" href="./styles.css?v=4.9.2" />
+  <link rel="manifest" href="./manifest.json?v=4.9.3" />
+  <link rel="stylesheet" href="./styles.css?v=4.9.3" />
 </head>
 <body data-phase="IDLE">
+  <!-- 全画面＆上端常時0pxロックラッパー（モーダル・トーストごと一括格納し iPad Chrome 全画面＋YouTube切替時の下ずれを完全封殺） -->
+  <div class="app-viewport-lock" id="appViewportLock">
   <!-- 自動アップデート＆朝一リフレッシュ通知トースト -->
   <div class="app-update-toast hidden" id="appUpdateToast" role="status" aria-live="polite">
     <span id="appUpdateToastText">🔄 最新画面へ自動更新しています...</span>
   </div>
-  <!-- 全画面＆visualViewport上端常時ロックラッパー（iPad Chrome全画面中の下ずれ防止） -->
-  <div class="app-viewport-lock" id="appViewportLock">
   <!-- ==================== 建設NOWニュース風 2段ヘッダー ==================== -->
   <header class="site-header">
     <!-- 1段目：ダークネイビー・ブランドバー (#0B0F19 + 下線オレンジ3px) -->
@@ -121,7 +121,7 @@
           <img
             id="exerciseGuideImg"
             class="exercise-guide-img"
-            src="./images/exercises/irotec_chest_wide.jpg?v=4.9.2"
+            src="./images/exercises/irotec_chest_wide.jpg?v=4.9.3"
             alt="フォーム図解イラスト"
           />
 
@@ -349,7 +349,6 @@
       </div>
     </aside>
   </main>
-  </div>
 
   <!-- ==================== モーダル1：全行程タイムライン ==================== -->
   <div class="modal-backdrop hidden" id="timelineModal">
@@ -495,7 +494,7 @@
       <div class="modal-body">
         <div class="health-summary-box">
           <div class="sync-summary-header">
-            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.9.2 (自動更新ON)</small></h4>
+            <h4>📡 現在の同期ステータス <small id="appVersionBadge" style="font-weight:700;color:#64748b;margin-left:6px;">v4.9.3 (自動更新ON)</small></h4>
             <span class="sync-pill-badge" id="syncModalBadge">未連携</span>
           </div>
           <p class="sync-feedback-msg" id="syncModalDetail">
@@ -592,9 +591,10 @@
       </div>
     </div>
   </div>
+  </div>
 
-  <script src="./data.js?v=4.9.2"></script>
-  <script src="./audio_manifest.js?v=4.9.2"></script>
-  <script src="./app.js?v=4.9.2"></script>
+  <script src="./data.js?v=4.9.3"></script>
+  <script src="./audio_manifest.js?v=4.9.3"></script>
+  <script src="./app.js?v=4.9.3"></script>
 </body>
 </html>
