@@ -1,13 +1,13 @@
 // ============================================================================
-// 筋トレNOW スタジオ v4.9.0 — 部位合体ポップアップ・60秒部位別ケア・厳選開脚固定・開脚確認＆Lv.7対応
+// 筋トレNOW スタジオ v4.9.1 — 全34種目イラスト刷新（実機B00QYBTG2C完全準拠・部位ケア男性統一・画像キャッシュ自動更新）
 // （建設NOWニュースUI × ハイブリッド音声 × 発話中YouTube自動減衰 × 字幕完全OFF × 自動更新）
 // ============================================================================
 
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.9.0';
-  const APP_BUILD_ID = '20261230-v490';
+  const APP_VERSION = '4.9.1';
+  const APP_BUILD_ID = '20261230-v491';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -3663,8 +3663,11 @@
       el.ytBadge.textContent = step.badge || step.phaseLabel;
       el.ytSafetyTip.textContent = step.safetyTip || '';
     } else {
-      if (step.image && el.exerciseGuideImg.getAttribute('src') !== step.image) {
-        el.exerciseGuideImg.src = step.image;
+      if (step.image) {
+        const versionedImg = step.image.includes('?') ? step.image : `${step.image}?v=${APP_VERSION}`;
+        if (el.exerciseGuideImg.getAttribute('src') !== versionedImg) {
+          el.exerciseGuideImg.src = versionedImg;
+        }
       }
       el.hwPulley.textContent = step.pulley || 'マット / 準備';
       el.hwAttachment.textContent = step.attachment || '--';
