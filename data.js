@@ -152,11 +152,11 @@ window.WORKOUT_DATA = {
           "title": "【痩せる】鬼のボクシングで脂肪燃焼＆腕痩せ（日曜ライトペースOK）",
           "channel": "のがちゃんねる",
           "videoId": "_E2N3UIasYw",
-          "startSeconds": 12,
+          "startSeconds": 11,
           "durationSeconds": 374,
           "note": "⚠️ ダッキング（しゃがむ動作）は膝を曲げず、上体を軽く揺らすかジャブ連打に置き換えて膝を守りましょう！7割の力感でOKです。",
           "speech": "それでは6分間のボクシングパート、スタートです！日曜日は7割くらいの力感で、しゃがむ動きは膝を曲げずに上半身のパンチだけで気持ちよく動きましょう！",
-          "endSeconds": 386
+          "endSeconds": 385
         },
         {
           "type": "transition",
@@ -186,11 +186,11 @@ window.WORKOUT_DATA = {
           "title": "B-Flow｜【寝たまま10分】自律神経を整え、安眠・疲労回復におすすめのヨガ #649",
           "channel": "B-Flow (Mariko)",
           "videoId": "z4h3OH_VcVU",
-          "startSeconds": 28,
-          "durationSeconds": 620,
+          "startSeconds": 27,
+          "durationSeconds": 611,
           "note": "寝たまま骨盤・股関節まわりを優しく緩め、深い呼吸で翌週へ向けて自律神経を整えます。",
           "speech": "それでは寝たまま10分間の自律神経ヨガ、スタートです。深い呼吸に身を任せて、1週間の疲れをゆったり手放していきましょう。",
-          "endSeconds": 648,
+          "endSeconds": 638,
           "shortEndSeconds": 388
         },
         {
@@ -399,11 +399,11 @@ window.WORKOUT_DATA = {
           "title": "【8分】飛ばない有酸素運動で楽しく全身燃焼！自宅でできるエアロビ有酸素【マンションOK】",
           "channel": "Marina Takewaki",
           "videoId": "yW5CYrCOpsw",
-          "startSeconds": 15,
-          "durationSeconds": 550,
+          "startSeconds": 11,
+          "durationSeconds": 525,
           "note": "ジャンプ一切なし！胸トレ後に上半身も大きく動かしてアフターバーンを着火します（膝を深く曲げる動きが出たら浅めステップ＋腕振りでOK）。",
           "speech": "ここからは飛ばない全身エアロビ有酸素、スタートです！ジャンプなしで肩甲骨から大きく腕を動かして、楽しく脂肪を燃やしていきましょう！",
-          "endSeconds": 565
+          "endSeconds": 536
         },
         {
           "type": "transition",
@@ -422,7 +422,7 @@ window.WORKOUT_DATA = {
           "cues": [
             "痛気持ちいい7割の伸びで脱力します"
           ],
-          "speech": "腹筋お疲れ様でした！体がポカポカに温まっている今が、一番柔らかくなるボーナスタイムですよ。呼吸を整えて、股割りストレッチに入りましょう！"
+          "speech": "有酸素お疲れ様でした！体がポカポカに温まっている今が、一番柔らかくなるボーナスタイムですよ。呼吸を整えて、股割りストレッチに入りましょう！"
         },
         {
           "type": "daily_stretch",
@@ -748,11 +748,11 @@ window.WORKOUT_DATA = {
           "title": "【下半身は寝たままこれだけ！】効率良くお尻・腹筋・脚をキュッと引き締めるトレーニング",
           "channel": "のがちゃんねる",
           "videoId": "aqM2EqyQUig",
-          "startSeconds": 16,
-          "durationSeconds": 450,
+          "startSeconds": 6,
+          "durationSeconds": 462,
           "note": "ヒップリフト・横向き内もも上げ・クラムシェル・デッドバグまで全て寝たまま完結！スクワットゼロで膝を守りながら下半身を強化します。",
           "speech": "まずは前半7分半、寝たままでできるお尻と内もものトレーニングです！ヒップリフトやクラムシェルで、膝に負担をかけずに下半身を引き締めていきましょう！",
-          "endSeconds": 466
+          "endSeconds": 468
         },
         {
           "type": "transition",
@@ -781,12 +781,12 @@ window.WORKOUT_DATA = {
           "title": "【地獄の11分】マンションOK！飛ばない脂肪燃焼ダンスで全身の脂肪をみるみる燃やす！",
           "channel": "Marina Takewaki",
           "videoId": "KxzZJwmB8qc",
-          "startSeconds": 16,
-          "durationSeconds": 680,
+          "startSeconds": 9,
+          "durationSeconds": 691,
           "note": "ジャンプなし！万一しゃがむ動きや膝に響くステップがあれば、膝を曲げず上半身のパンチ・ツイストに置き換えてOKです！",
           "speech": "それでは11分間の飛ばない脂肪燃焼有酸素、スタートです！膝に違和感がある動きは上半身のツイストやパンチに変えて、マイペースで燃やしていきましょう！",
-          "endSeconds": 696,
-          "shortEndSeconds": 380
+          "endSeconds": 700,
+          "shortEndSeconds": 375
         },
         {
           "type": "transition",
@@ -1031,10 +1031,10 @@ window.WORKOUT_DATA = {
           "channel": "Marina Takewaki",
           "videoId": "2twE4Fit9Vw",
           "startSeconds": 8,
-          "durationSeconds": 598,
+          "durationSeconds": 602,
           "note": "スクワット・ジャンプなし！パンチングや上半身・体幹連動の動きで心拍数を上げ、肩トレ後の代謝を一気に引き上げます。",
           "speech": "10分間の飛ばない全身有酸素、スタートです！温まった肩まわりを大きく動かして、気持ちよく汗をかいていきましょう！",
-          "endSeconds": 606
+          "endSeconds": 610
         },
         {
           "type": "transition",
@@ -1376,12 +1376,12 @@ window.WORKOUT_DATA = {
           "title": "B-Flow｜【寝たまま10分】プリっと上向きヒップに！ 自宅で美尻を手に入れる - SHINE #561",
           "channel": "B-Flow (Mariko)",
           "videoId": "W6fpJmcKV24",
-          "startSeconds": 41,
-          "durationSeconds": 619,
+          "startSeconds": 30,
+          "durationSeconds": 612,
           "note": "ヒップリフト（両足・片足）・内ももリフト・クラムシェル・うつ伏せレッグクロスまで全て寝たまま完結！お尻と内ももを徹底強化します。",
           "speech": "まずは前半10分間、寝たままでできる美尻と内ももの強化トレーニングです！お尻の筋肉を意識して、丁寧に効かせていきましょう！",
-          "endSeconds": 660,
-          "shortEndSeconds": 391
+          "endSeconds": 642,
+          "shortEndSeconds": 381
         },
         {
           "type": "transition",
@@ -1410,11 +1410,11 @@ window.WORKOUT_DATA = {
           "title": "【10分滝汗】ストレス発散しながら代謝爆上げ!!絶対に息があがるボクシング有酸素",
           "channel": "Marina Takewaki",
           "videoId": "Dd-obehu2ls",
-          "startSeconds": 15,
-          "durationSeconds": 640,
+          "startSeconds": 8,
+          "durationSeconds": 637,
           "note": "⚠️ しゃがむ動作（ダッキング）は膝を曲げず、上体を軽く揺らすかパンチ連打に置き換えてOK！ホテルでは足音が出ないすり足で行います。",
           "speech": "それでは週末の滝汗ボクシング有酸素、スタートです！しゃがむ動きは膝を曲げずに上半身のパンチに変えて、思いっきりストレスも発散しましょう！",
-          "endSeconds": 655,
+          "endSeconds": 645,
           "shortEndSeconds": 375
         },
         {
@@ -1634,11 +1634,11 @@ window.WORKOUT_DATA = {
           "title": "【8分】飛ばない有酸素運動で楽しく全身燃焼！自宅でできるエアロビ有酸素【マンションOK】",
           "channel": "Marina Takewaki",
           "videoId": "yW5CYrCOpsw",
-          "startSeconds": 15,
-          "durationSeconds": 550,
+          "startSeconds": 11,
+          "durationSeconds": 525,
           "note": "ジャンプ一切なし！ホテル客室ではすり足＋大きく上半身を動かす意識で行うと完全無音で滝汗をかけます。",
           "speech": "ここからは飛ばない全身エアロビ有酸素、スタートです！ジャンプなしで肩甲骨から大きく腕を動かして、楽しく脂肪を燃やしていきましょう！",
-          "endSeconds": 565
+          "endSeconds": 536
         },
         {
           "type": "transition",
@@ -1968,11 +1968,11 @@ window.WORKOUT_DATA = {
           "title": "【下半身は寝たままこれだけ！】効率良くお尻・腹筋・脚をキュッと引き締めるトレーニング",
           "channel": "のがちゃんねる",
           "videoId": "aqM2EqyQUig",
-          "startSeconds": 16,
-          "durationSeconds": 450,
+          "startSeconds": 6,
+          "durationSeconds": 462,
           "note": "ベッドの上や床バスタオルの上でそのまま実施OK！ヒップリフト・内もも上げ・クラムシェルで下半身を強化します。",
           "speech": "まずは前半7分半、寝たままでできるお尻と内もものトレーニングです！ヒップリフトやクラムシェルで、膝に負担をかけずに下半身を引き締めていきましょう！",
-          "endSeconds": 466
+          "endSeconds": 468
         },
         {
           "type": "transition",
@@ -2001,12 +2001,12 @@ window.WORKOUT_DATA = {
           "title": "【地獄の11分】マンションOK！飛ばない脂肪燃焼ダンスで全身の脂肪をみるみる燃やす！",
           "channel": "Marina Takewaki",
           "videoId": "KxzZJwmB8qc",
-          "startSeconds": 16,
-          "durationSeconds": 680,
+          "startSeconds": 9,
+          "durationSeconds": 691,
           "note": "ジャンプなし！客室ではすり足を意識し、しゃがむ動きは膝を曲げず上半身のパンチ・ツイストに置き換えましょう。",
           "speech": "それでは11分間の飛ばない脂肪燃焼有酸素、スタートです！膝に違和感がある動きは上半身のツイストやパンチに変えて、マイペースで燃やしていきましょう！",
-          "endSeconds": 696,
-          "shortEndSeconds": 380
+          "endSeconds": 700,
+          "shortEndSeconds": 375
         },
         {
           "type": "transition",
@@ -2237,10 +2237,10 @@ window.WORKOUT_DATA = {
           "channel": "Marina Takewaki",
           "videoId": "2twE4Fit9Vw",
           "startSeconds": 8,
-          "durationSeconds": 598,
+          "durationSeconds": 602,
           "note": "スクワット・ジャンプなし！客室でも静かにパンチ＆上半身・体幹連動でしっかり汗をかけます。",
           "speech": "10分間の飛ばない全身有酸素、スタートです！温まった肩まわりを大きく動かして、気持ちよく汗をかいていきましょう！",
-          "endSeconds": 606
+          "endSeconds": 610
         },
         {
           "type": "transition",

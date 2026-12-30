@@ -81,14 +81,10 @@ html {
 }
 
 body {
-  position: fixed;
-  inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
   overscroll-behavior: none;
   background-color: var(--bg-canvas);
@@ -97,7 +93,22 @@ body {
   user-select: none;
 }
 
-/* WebKit (iPad Safari / Chrome) Fullscreen API のデフォルト白背景＆margin:auto中央寄せによる上部白帯バグを完全封殺 */
+/* iPad Chrome全画面時でも常に画面最上部（物理y=0）へヘッダーを固定するロックコンテナ */
+.app-viewport-lock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+/* WebKit Fullscreen API (:not(:root):fullscreen = body) で上部余白・下ずれを完全封殺 */
 html:fullscreen,
 html:-webkit-full-screen {
   position: fixed !important;
@@ -108,7 +119,7 @@ html:-webkit-full-screen {
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   background-color: var(--brand-topbar) !important;
 }
 html:fullscreen body,
@@ -123,7 +134,7 @@ body:-webkit-full-screen {
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   background-color: var(--bg-canvas) !important;
 }
 :fullscreen::backdrop,
@@ -177,10 +188,10 @@ button {
   z-index: 20;
 }
 
-/* 1段目：超ダークネイビー・ブランドバー (#0B0F19) */
+/* 1段目：超ダークネイビー・ブランドバー (#0B0F19) — 上端余白ゼロで常に画面最上部へ密着 */
 .topbar {
-  min-height: calc(44px + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2130,7 +2141,7 @@ body[data-phase="WORK"] .visual-guide-frame {
   .topbar {
     min-height: 0;
     height: auto;
-    padding: calc(6px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+    padding: 6px 10px;
     display: grid;
     grid-template-columns: auto auto 1fr;
     align-items: center;
@@ -2219,9 +2230,9 @@ body[data-phase="WORK"] .visual-guide-frame {
 /* ==================== 3. スマホ横画面（低ハイト: ~520px・landscape） ==================== */
 @media (max-height: 520px) and (orientation: landscape) {
   .topbar {
-    min-height: calc(34px + env(safe-area-inset-top, 0px));
-    height: auto;
-    padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+    min-height: 34px;
+    height: 34px;
+    padding: 0 8px;
     border-bottom-width: 2px;
     gap: 6px;
   }
@@ -2424,12 +2435,22 @@ body[data-phase="WORK"] .visual-guide-frame {
     min-height: 100% !important;
     background-color: var(--bg-canvas) !important;
   }
+  .app-viewport-lock {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+  }
 
-  /* 3段グリッドヘッダー：1段目[ロゴ＋アイコン] / 2段目[自宅・ホテル＋進行バー] / 3段目[通常・燃焼20m・時短20m・ケア15m] */
+  /* 3段グリッドヘッダー：1段目[ロゴ＋アイコン] / 2段目[自宅・ホテル＋進行バー] / 3段目[通常・燃焼25m・時短20m・ケア15m] */
   .topbar {
     min-height: 0;
     height: auto;
-    padding: calc(7px + env(safe-area-inset-top, 0px)) 9px 6px;
+    padding: 7px 9px 6px;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;

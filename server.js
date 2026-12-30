@@ -102,7 +102,8 @@ function pumpQueue() {
 }
 
 function getCachePathForText(text) {
-  const hash = crypto.createHash('sha1').update('leda_v1:' + text.trim()).digest('hex');
+  const normalized = String(text || '').trim().replace(/股割り/g, 'またわり').replace(/股割/g, 'またわり');
+  const hash = crypto.createHash('sha1').update('leda_v1:' + normalized).digest('hex');
   return path.join(CACHE_DIR, `shoko_${hash}.wav`);
 }
 

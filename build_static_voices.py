@@ -69,7 +69,7 @@ if credentials_path and os.path.exists(credentials_path):
 
 vertex_client = genai.Client(vertexai=True, project=project_id, location="global") if project_id else None
 aistudio_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-aistudio_client = genai.Client(api_key=aistudio_key) if aistudio_key else None
+aistudio_client = genai.Client(api_key=aistudio_key, http_options={"api_version": "v1beta"}) if aistudio_key else None
 
 VOICE_NAME = "Leda"
 
@@ -162,8 +162,14 @@ def wav_to_mp3(wav_path, mp3_path):
     os.replace(tmp_mp3, mp3_path)
 
 
+def normalize_tts_reading(text: str) -> str:
+    # 「股割り」を「こわり」「ももわり」と誤読しないよう平仮名「またわり」で明確に発音させる
+    return text.replace("股割り", "またわり").replace("股割", "またわり")
+
+
 def process_one(idx, total, text):
-    full_hash = hashlib.sha1(("leda_v1:" + text).encode("utf-8")).hexdigest()
+    tts_text = normalize_tts_reading(text)
+    full_hash = hashlib.sha1(("leda_v1:" + tts_text).encode("utf-8")).hexdigest()
     short_hash = full_hash[:14]
     mp3_name = f"shoko_{short_hash}.mp3"
     mp3_path = os.path.join(AUDIO_DIR, mp3_name)
@@ -193,7 +199,6 @@ def process_one(idx, total, text):
         attempts.extend([
             ("vertex", vertex_client, "gemini-3.8-flash-tts"),
             ("vertex", vertex_client, "gemini-3.8-flash-lite-tts"),
-            ("vertex", vertex_client, "gemini-2.5-flash-tts"),
         ])
     if aistudio_client:
         attempts.extend([
@@ -214,7 +219,7 @@ def process_one(idx, total, text):
             try:
                 resp = cli.models.generate_content(
                     model=mdl,
-                    contents=text,
+                    contents=tts_text,
                     config=gen_cfg,
                 )
                 part = resp.candidates[0].content.parts[0]
@@ -260,13 +265,21 @@ def main():
     with open(MANIFEST_JS, "w", encoding="utf-8") as f:
         f.write(js_content)
 
+    # Remove unreferenced orphaned MP3s in audio/
+    active_mp3s = {os.path.basename(v) for v in ordered.values()}
+    removed_count = 0
+    for fn in list(os.listdir(AUDIO_DIR)):
+        if fn.endswith(".mp3") and fn not in active_mp3s:
+            os.remove(os.path.join(AUDIO_DIR, fn))
+            removed_count += 1
+
     total_bytes = sum(
         os.path.getsize(os.path.join(AUDIO_DIR, fn))
         for fn in os.listdir(AUDIO_DIR)
         if fn.endswith(".mp3")
     )
     print(
-        f"DONE! {len(ordered)}/{total} MP3s ready in audio/ ({total_bytes / 1024 / 1024:.2f} MB). Wrote audio_manifest.js.",
+        f"DONE! {len(ordered)}/{total} MP3s ready in audio/ ({total_bytes / 1024 / 1024:.2f} MB, cleaned {removed_count} unused). Wrote audio_manifest.js.",
         flush=True,
     )
 

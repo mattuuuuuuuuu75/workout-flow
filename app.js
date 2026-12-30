@@ -6,8 +6,8 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.8.1';
-  const APP_BUILD_ID = '20261230-v481';
+  const APP_VERSION = '4.8.2';
+  const APP_BUILD_ID = '20261230-v482';
   const SHOKO_DUCK_VOLUME = 18; // ショウコさん発話中のYouTube背景音量（発話終了で100/85へ自動復帰）
   const PUBLIC_CDN_BASE = 'https://mattuuuuuuuuu75.github.io/workout-flow/';
   const HOTEL_CLOUD_META_ID = '_hotel_load_state';
@@ -261,6 +261,7 @@
     appVersionBadge: document.getElementById('appVersionBadge'),
     locHomeBtn: document.getElementById('locHomeBtn'),
     locHotelBtn: document.getElementById('locHotelBtn'),
+    appViewportLock: document.getElementById('appViewportLock'),
     durFullBtn: document.getElementById('durFullBtn'),
     durBurnBtn: document.getElementById('durBurnBtn'),
     durShortBtn: document.getElementById('durShortBtn'),
@@ -400,12 +401,21 @@
   };
 
   // -------------------- Fullscreen & Viewport Stabilization --------------------
+  let lastLockedVv = { top: null, left: null, width: null, height: null, mode: '' };
+
   function isScrollablePortraitViewport() {
     return window.innerWidth <= 679 && window.innerHeight >= window.innerWidth;
   }
 
   function isFullscreenActive() {
     return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function isTextInputFocused() {
+    const ae = document.activeElement;
+    if (!ae || !ae.tagName) return false;
+    const tag = ae.tagName.toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(ae.isContentEditable);
   }
 
   function stabilizeFullscreenViewport() {
@@ -416,20 +426,59 @@
     if (el.fullscreenBtn) {
       el.fullscreenBtn.classList.toggle('fs-active', fs);
     }
-    if (!isScrollablePortraitViewport()) {
-      if (window.scrollX !== 0 || window.scrollY !== 0) {
-        window.scrollTo(0, 0);
+
+    const lockEl = el.appViewportLock;
+    if (isScrollablePortraitViewport()) {
+      if (lockEl && lastLockedVv.mode !== 'portrait') {
+        lockEl.style.top = '';
+        lockEl.style.left = '';
+        lockEl.style.width = '';
+        lockEl.style.height = '';
+        lastLockedVv = { top: null, left: null, width: null, height: null, mode: 'portrait' };
       }
+      return;
+    }
+
+    if (isTextInputFocused()) {
+      return;
+    }
+
+    try {
+      window.scrollTo(0, 0);
+    } catch (_) {}
+    if (
+      document.documentElement &&
+      (document.documentElement.scrollTop !== 0 || document.documentElement.scrollLeft !== 0)
+    ) {
+      document.documentElement.scrollTop = 0;
+      document.documentElement.scrollLeft = 0;
+    }
+    if (document.body && (document.body.scrollTop !== 0 || document.body.scrollLeft !== 0)) {
+      document.body.scrollTop = 0;
+      document.body.scrollLeft = 0;
+    }
+
+    // iPad Chrome (WKWebView) で全画面中・YouTube再生時にレイアウトビューポートが下へ押し下げられた場合でも、
+    // visualViewport.offsetTop に合わせてコンテナ原点を補正し、メニュー（.site-header）を常に画面物理上端(0px)へ固定する
+    if (lockEl) {
+      const vv = window.visualViewport;
+      const targetTop = vv ? Math.round((vv.offsetTop || 0) * 10) / 10 : 0;
+      const targetLeft = vv ? Math.round((vv.offsetLeft || 0) * 10) / 10 : 0;
+      const targetW = Math.round(vv && vv.width ? vv.width : window.innerWidth);
+      const targetH = Math.round(vv && vv.height ? vv.height : window.innerHeight);
+
       if (
-        document.documentElement &&
-        (document.documentElement.scrollTop !== 0 || document.documentElement.scrollLeft !== 0)
+        lastLockedVv.mode !== 'locked' ||
+        lastLockedVv.top !== targetTop ||
+        lastLockedVv.left !== targetLeft ||
+        lastLockedVv.width !== targetW ||
+        lastLockedVv.height !== targetH
       ) {
-        document.documentElement.scrollTop = 0;
-        document.documentElement.scrollLeft = 0;
-      }
-      if (document.body && (document.body.scrollTop !== 0 || document.body.scrollLeft !== 0)) {
-        document.body.scrollTop = 0;
-        document.body.scrollLeft = 0;
+        lockEl.style.top = `${targetTop}px`;
+        lockEl.style.left = `${targetLeft}px`;
+        lockEl.style.width = `${targetW}px`;
+        lockEl.style.height = `${targetH}px`;
+        lastLockedVv = { top: targetTop, left: targetLeft, width: targetW, height: targetH, mode: 'locked' };
       }
     }
   }
@@ -3641,6 +3690,9 @@
 
   function tick() {
     if (!state.isRunning) return;
+    if (!isScrollablePortraitViewport()) {
+      stabilizeFullscreenViewport();
+    }
     const step = state.steps[state.currentIndex];
     if (!step) return;
 
@@ -5318,13 +5370,17 @@
     });
 
     el.fullscreenBtn.addEventListener('click', () => {
-      const docEl = document.documentElement;
+      // WebKit の *|*:not(:root):fullscreen Top-Layer ルールを確実に適用させるため document.body を優先指定
+      const targetEl =
+        document.body && (document.body.requestFullscreen || document.body.webkitRequestFullscreen)
+          ? document.body
+          : document.documentElement;
       const fsActive = document.fullscreenElement || document.webkitFullscreenElement;
       if (!fsActive) {
-        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        const req = targetEl.requestFullscreen || targetEl.webkitRequestFullscreen;
         if (typeof req === 'function') {
           try {
-            const p = req.call(docEl);
+            const p = req.call(targetEl);
             if (p && typeof p.catch === 'function') p.catch(() => {});
           } catch (_) {}
         }
@@ -5337,6 +5393,9 @@
           } catch (_) {}
         }
       }
+      setTimeout(stabilizeFullscreenViewport, 60);
+      setTimeout(stabilizeFullscreenViewport, 220);
+      setTimeout(stabilizeFullscreenViewport, 600);
     });
 
     el.openTimelineBtn.addEventListener('click', openTimelineModal);

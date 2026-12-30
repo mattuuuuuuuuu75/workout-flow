@@ -71,7 +71,6 @@ VOICE_NAME = "Leda"  # ショウコさんボイス
 MODELS = [
     "gemini-3.8-flash-tts",
     "gemini-3.8-flash-lite-tts",
-    "gemini-2.5-flash-tts",
 ]
 
 vertex_client = None
@@ -79,7 +78,7 @@ if project_id:
     vertex_client = genai.Client(vertexai=True, project=project_id, location="global")
 
 aistudio_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-aistudio_client = genai.Client(api_key=aistudio_key) if aistudio_key else None
+aistudio_client = genai.Client(api_key=aistudio_key, http_options={"api_version": "v1beta"}) if aistudio_key else None
 
 LAST_CALL_TS = 0.0
 MIN_INTERVAL = 1.6
@@ -124,8 +123,8 @@ def synthesize_to_wav(text, out_path):
         speech_config=speech_cfg,
     )
 
-    # ショウコさん（Leda）そのままの自然な声でセリフのみを合成
-    prompt_text = text
+    # ショウコさん（Leda）そのままの自然な声でセリフのみを合成（「股割り」は「またわり」と明確に発音）
+    prompt_text = text.replace("股割り", "またわり").replace("股割", "またわり")
 
     clients = []
     if aistudio_client:
